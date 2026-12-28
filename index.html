@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Зарплата и ГПХ</title>
+<meta name="claude:search" content="Калькулятор зарплаты и договоров ГПХ для Казахстана по правилам 2026 и 2027 годов. Вводите людей и суммы по месяцам квартала, страница считает ОПВ, ВОСМС, СО, ИПН, ОПВР, ООСМС и соцналог, сумму на руки и строки формы 200.00 с копированием. Белая страница с жёлтой полосой итога, список людей раскрывается карточками. Другие названия: зарплатный калькулятор, расчёт налогов с зарплаты.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Зарплата">
+<meta name="theme-color" content="#ffd84a">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0BAMAAADP4xsBAAAAMFBMVEX/2Er91kr71Un40kjXt0LOsEC/pD25njyuljmXgzSHdjGGdTFtYCteVChLRCQQFBhGddQ7AAAApklEQVR42u3ZQQqCQBSAYYsOIO1a1RG8QdfoEq4DV92wI3SGFm0Em3ZZ4MDTqEV+30oRfkVh5oFFAQAAwG8sslfWZSiQLuNvek4hXTaw/N4LkZaWlp5fepVfr7ehQGc7neuw0FShwP1gWJCWlpb+12HhuHs925yeh239thV8/Aj7fvG/+YzS0tLS0tLS0tLS0tLS0tIAAAFDP7vThM61NJhJm68BAB6EXGaoUtpYlAAAAABJRU5ErkJggg==">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#101418;--mut:#56616b;--line:#d5dadd;--soft:#f3f4f2;--slab:#ffd84a;--on:#101418;--btn:#101418;--btnt:#fff;--warn:#8a3b00}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#101418;--ink:#f2f3f0;--mut:#a7b1b9;--line:#333c44;--soft:#1b2127;--btn:#f2f3f0;--btnt:#101418;--warn:#ffb27a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#101418;--ink:#f2f3f0;--mut:#a7b1b9;--line:#333c44;--soft:#1b2127;--btn:#f2f3f0;--btnt:#101418;--warn:#ffb27a}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+.w{max-width:1240px;margin:0 auto;padding:0 16px}
+h1{flex:none;white-space:nowrap;font-size:22px;line-height:1.1;margin:0;letter-spacing:-.01em}
+h2{font-size:24px;line-height:1.15;margin:0;letter-spacing:-.01em}
+h3{font-size:16px;margin:20px 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.btn{min-height:44px;padding:9px 16px;border:1.5px solid var(--ink);border-radius:10px;background:none;font-weight:600}
+.btn.k{background:var(--btn);color:var(--btnt);border-color:var(--btn)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.lnk{min-height:44px;padding:8px 0;border:0;background:none;text-decoration:underline;text-underline-offset:3px}
+header.w{padding-top:14px;padding-bottom:12px}
+.top{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.pick{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:12px}
+.seg{display:flex;background:var(--soft);border-radius:10px;padding:3px;flex:1 1 auto}
+.seg button{flex:1;min-height:42px;padding:0 12px;border:0;border-radius:8px;background:none;color:var(--mut);font-weight:600;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--btn);color:var(--btnt)}
+select,input[type=text],textarea{width:100%;min-height:46px;padding:9px 11px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}
+select{appearance:none;-webkit-appearance:none;padding-right:32px;text-overflow:ellipsis;background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-size:6px 6px;background-position:calc(100% - 18px) 55%,calc(100% - 12px) 55%;background-repeat:no-repeat}
+#orgsel{width:auto;max-width:62vw;font-weight:600}
+.slab{background:var(--slab);color:var(--on);padding:18px 0 20px}
+.slab .big{display:block;font-size:clamp(38px,11vw,64px);line-height:1;font-weight:750;letter-spacing:-.025em;white-space:nowrap}
+.slab .cap{font-weight:600;margin-bottom:6px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 24px;margin:14px 0 0}
+.facts div{display:flex;flex-direction:column}
+.facts dt{font-size:14px}.facts dd{margin:0;font-weight:700;font-size:18px;white-space:nowrap}
+main.w{padding-top:24px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.demo{background:var(--soft);border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:15px}
+.demo p{margin-bottom:8px}
+.man{border-top:1.5px solid var(--line)}
+.man:last-of-type{border-bottom:1.5px solid var(--line)}
+.sum{display:block;width:100%;padding:11px 0;border:0;background:none;text-align:left}
+.sum>span{display:grid;grid-template-columns:minmax(0,1fr) auto 18px;gap:2px 10px;align-items:center;min-height:42px}
+.sum b{font-size:17px;overflow-wrap:anywhere}
+.sum .net{font-size:18px;font-weight:700;white-space:nowrap;text-align:right}
+.sum small{font-size:14px;color:var(--mut)}
+.sum small+small{text-align:right;white-space:nowrap}
+.sum i{grid-column:3;grid-row:1/3;width:9px;height:9px;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-5px 0 0 4px}
+.sum[aria-expanded=true] i{transform:rotate(225deg);margin-top:4px}
+.body{padding:4px 0 20px}
+.f{display:block;margin-bottom:12px}
+.f>span,.cap2{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
+.m3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:4px}
+.m3 input[type=text]{padding:9px 8px;font-weight:600;font-size:17px;text-align:right}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;padding:5px 0;line-height:1.3}
+.chk input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;margin:0;border:1.5px solid var(--mut);border-radius:6px;background:var(--bg);display:grid;place-items:center}
+.chk input:checked{background:var(--btn);border-color:var(--btn)}
+.chk input:checked::after{content:"";width:6px;height:12px;border:solid var(--btnt);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin-top:-3px}
+.m3 .chk{font-size:13px;gap:6px;color:var(--mut);align-items:flex-start;padding-top:8px}
+.hint{font-size:14px;color:var(--warn);margin:-4px 0 12px}
+details.more{margin:4px 0 10px}
+details.more summary{min-height:44px;display:flex;align-items:center;cursor:pointer;text-decoration:underline;text-underline-offset:3px;list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+.how{background:var(--soft);border-radius:14px;padding:12px 14px 6px;margin-top:10px}
+.how .seg{background:var(--bg);margin-bottom:8px}
+.how h4{margin:12px 0 2px;font-size:15px}
+.ln{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:8px 0;border-top:1px solid var(--line)}
+.ln b:last-of-type{white-space:nowrap}
+.ln span{grid-column:1/3;font-size:15px;overflow-wrap:break-word}
+.ln small{grid-column:1/3;font-size:13px;color:var(--mut)}
+.ln small.n{color:var(--warn);font-size:14px}
+.tot{font-size:18px;border-top:2px solid var(--ink)}
+.ft{border-top:1.5px solid var(--line);padding:10px 0 8px}
+.ft>div:first-child{font-size:15px;margin-bottom:4px}
+.ft>div:first-child b{margin-right:6px}
+.c4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.c4 button{min-height:50px;padding:4px 6px;border:0;border-radius:8px;background:var(--soft);text-align:right;font-weight:600;font-size:15px;line-height:1.2;white-space:nowrap;letter-spacing:-.02em}
+.c4 button small{display:block;font-weight:400;font-size:13px;color:var(--mut);letter-spacing:0}
+.c4 button:last-child{background:var(--btn);color:var(--btnt)}.c4 button:last-child small{color:inherit}
+.c4 button:active,.btn:active{opacity:.6}
+.ft.all>div:first-child{font-weight:700}.ft.all .c4 button{background:var(--slab);color:var(--on)}.ft.all .c4 button small{color:inherit}
+section{padding-bottom:34px}
+.rul{border-top:1.5px solid var(--line);padding-top:26px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:right;padding:9px 0 9px 10px;border-top:1px solid var(--line);vertical-align:top}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+thead th{border-top:0;color:var(--mut);font-weight:600;font-size:14px}
+td small{display:block;color:var(--mut);font-size:13px}
+ul{margin:0 0 12px;padding-left:20px;max-width:68ch}li{margin-bottom:8px}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));margin:auto;max-width:420px;background:var(--btn);color:var(--btnt);border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;z-index:9}
+#toast[hidden]{display:none}#toast button{border:0;background:none;color:inherit;font-weight:700;text-decoration:underline;min-height:36px}
+[hidden]{display:none!important}
+@media(max-width:359px){.c4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:620px){.two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.pick .seg{flex:0 1 auto}.slab .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px 40px}.facts{gap:6px 32px;margin:0}}
+@media(min-width:1000px){.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}.rg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 48px}}
+</style>
+</head>
+<body>
+<header class="w">
+  <div class="top"><h1>Зарплата и ГПХ</h1><select id="orgsel" aria-label="Организация"></select></div>
+  <div class="pick">
+    <div class="seg" id="years" role="group" aria-label="Год"></div>
+    <div class="seg" id="quarters" role="group" aria-label="Квартал"></div>
+  </div>
+</header>
+<div class="slab"><div class="w">
+  <div><div class="cap" id="cap"></div><span class="big" id="net"></span></div>
+  <dl class="facts"><div><dt>Начислено</dt><dd id="gross"></dd></div><div><dt>Удержано</dt><dd id="held"></dd></div><div><dt>Платит организация</dt><dd id="org"></dd></div></dl>
+</div></div>
+<main class="w">
+  <p class="hint" id="nosave" hidden>Этот браузер не сохраняет данные: после закрытия страницы они пропадут.</p>
+  <div class="cols">
+    <section id="people">
+      <div class="head"><h2>Люди</h2></div>
+      <div class="demo" id="demo" hidden><p>Это пример с выдуманными людьми. Попробуйте на нём или начните со своих.</p><button class="btn k" id="clear">Начать со своих</button></div>
+      <div id="list"></div>
+      <div class="btns" style="margin-top:14px"><button class="btn k" id="addS">+ Сотрудник</button><button class="btn k" id="addG">+ ГПХ</button></div>
+      <details class="more" id="orgbox" style="margin-top:14px"><summary>Организация и режим налогов</summary>
+        <label class="f"><span>Название</span><input type="text" id="orgname" autocomplete="off"></label>
+        <label class="f"><span>Соцналог за сотрудников</span><select id="orgmode">
+          <option value="jur">ТОО, палата, НПО: 6 %</option><option value="ip">ИП на общем режиме: 1 МРП за работника</option><option value="none">Упрощёнка: соцналога нет</option></select></label>
+        <label class="chk" id="selfbox"><input type="checkbox" id="orgself"><span>Прибавить соцналог ИП за себя, 2 МРП в месяц</span></label>
+        <div class="btns"><button class="btn" id="orgadd">Новая организация</button><button class="btn" id="orgdel">Удалить эту</button></div>
+      </details>
+    </section>
+    <section id="form200">
+      <div class="head"><h2>Форма 200.00</h2></div>
+      <p>Нажмите на любую сумму, и она скопируется без пробелов, сразу в поле декларации.</p>
+      <div class="btns" style="margin-bottom:14px"><button class="btn k" id="copyall">Скопировать всё для Excel</button></div>
+      <div id="form"></div>
+    </section>
+  </div>
+  <section class="rul" id="rules">
+    <h2 style="margin-bottom:12px">Правила и что уточнить</h2>
+    <div class="rg">
+      <div>
+        <table><thead><tr><th>Что</th><th>2026</th><th>2027</th></tr></thead><tbody id="rates"></tbody></table>
+        <p style="margin-top:12px;font-size:14px;color:var(--mut)">Сверено 28 декабря 2026 года по кодексам и закону об ОСМС на adilet.zan.kz. МРП и МЗП 2027 года: закон № 14-I от 30 ноября 2026 года, сайт КГД Костанайской области.</p>
+      </div>
+      <div>
+        <h3 style="margin-top:0">Уточнить</h3>
+        <ul>
+          <li><b>Строки 001 и 002:</b> в форму ставят ИПН и ОПВ с выплаченных доходов. Здесь считается, что зарплату выплатили в том же месяце. Если декабрь платите в январе, сверьте эти две строки.</li>
+          <li><b>Вычет 30 МРП:</b> остаток на следующий месяц не переносится, так разъяснил КГД по СКО 4 ноября 2026 года. 1С может переносить, тогда ИПН разойдётся.</li>
+          <li><b>Соцналог с маленькой зарплаты:</b> минимум 14 МРП сравнивается с суммой после ОПВ и ВОСМС. Кодекс можно прочитать и иначе. Где это меняет сумму, в расчёте человека есть пометка.</li>
+          <li><b>ИПН 15 % по ГПХ:</b> порог 8 500 МРП считается с начала года, как у сотрудников. Для ГПХ порядок в кодексе прямо не расписан.</li>
+          <li><b>Номера строк на 2027 год:</b> взяты из формы 2026 года, сверьте с новым бланком.</li>
+        </ul>
+        <h3>Чего здесь нет</h3>
+        <p>Нерезидентов, единого платежа, взносов за вредные условия, отпускных и больничных. Начисленную сумму вводите уже готовой.</p>
+        <h3>Где лежат данные</h3>
+        <p>Всё, что вы ввели, хранится только в этом браузере и никуда не отправляется. На айфоне и на компьютере списки разные. Чтобы перенести, скопируйте данные здесь и вставьте там.</p>
+        <div class="btns"><button class="btn" id="exp">Скопировать данные</button><button class="btn" id="impo">Вставить данные</button></div>
+        <div id="impbox" hidden style="margin-top:10px"><label class="f"><span>Вставьте скопированный текст</span><textarea id="imptext" rows="4"></textarea></label><button class="btn k" id="impgo">Загрузить</button></div>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="toast" role="status" hidden><span></span><button hidden>Вернуть</button></div>
+<script id="calc">
+/* ===== РАСЧЁТ. Отдельный блок без привязки к странице: ставки, один человек, строки формы 200.00.
+   Менять ставки только здесь, в RULES. ===== */
+const ZP = (() => {
+  // Ставки в сотых долях процента, чтобы не было ошибок округления: 350 = 3,5 %
+  const RULES = {
+    2026: { mzp: 85000, mrp: 4325, opv: 1000, vosms: 200, oosms: 300, so: 500, opvr: 350, sn: 600 },
+    2027: { mzp: 110000, mrp: 4693, opv: 1000, vosms: 200, oosms: 300, so: 500, opvr: 450, sn: 600 }
+  };
+  const LIM = { opv: 50, vosms: 20, oosms: 40, so: 7, opvr: 50, snMin: 14, ipn: 8500, base: 30 };
+  // no = что не платится при этом статусе
+  const STATUS = {
+    norm:    { t: 'Без льгот', no: [] },
+    age:     { t: 'Пенсионер по возрасту', no: ['opv', 'vosms', 'so', 'opvr'] },
+    vys:     { t: 'Пенсионер по выслуге лет', no: ['opv', 'vosms', 'opvr'] },
+    inv12b:  { t: 'Инвалидность 1 или 2 группы, бессрочно', no: ['opv', 'vosms', 'opvr'], soc: '5000' },
+    inv12:   { t: 'Инвалидность 1 или 2 группы, на срок', no: ['vosms'], soc: '5000' },
+    inv3:    { t: 'Инвалидность 3 группы', no: ['vosms'], soc: '882' },
+    stud:    { t: 'Студент очного отделения', no: ['vosms'] },
+    mnogo:   { t: 'Многодетная мать с наградой', no: ['vosms'] }
+  };
+  const SOC = { '0': 0, '882': 882, '1764': 1764, '2646': 2646, '5000': 5000, '5882': 5882 };
+  const MONTHS = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'];
+  const fmt = n => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, '\u00a0');
+  const pc = bp => String(bp / 100).replace('.', ',') + '\u00a0%';
+  const part = (base, bp) => Math.round(base * bp / 10000 + 1e-7);
+  const ym = (y, m) => y + '-' + String(m).padStart(2, '0');
+
+  // Один человек за один месяц. inc и used: облагаемый доход и социальный вычет с начала года до этого месяца
+  function month(p, y, m, mode, inc, used) {
+    const R = RULES[y], gph = p.type === 'gph', st = STATUS[p.status] || STATUS.norm;
+    const sum = Math.max(0, +(p.pay || {})[ym(y, m)] || 0), hd = !!(p.hd || {})[ym(y, m)];
+    const z = { y, m, sum, gph, opv: 0, vosms: 0, so: 0, ipn: 0, opvr: 0, oosms: 0, sn: 0, soOrg: 0, held: 0, net: 0, org: 0,
+      tax: 0, soc: 0, b: { opv: 0, vosms: 0, so: 0, opvr: 0, oosms: 0, sn: 0 }, rows: [], socLeft: 0 };
+    const socLim = (SOC[p.soc] || 0) * R.mrp;
+    z.socLeft = Math.max(0, socLim - used);
+    if (!sum) return z;
+    const no = k => st.no.includes(k) && !(k === 'opv' && p.status === 'inv12b' && p.opvAsk);
+    const row = (g, k, t, v, f, law, note) => z.rows.push({ g, k, t, v, f, law, note });
+    const capTxt = (base, full, lim, name) => base < full ? ` (не больше ${lim} ${name})` : '';
+    const zero = (what) => `${what}: ${st.t.toLowerCase()}`;
+
+    // ОПВ
+    if (!no('opv')) { z.b.opv = Math.min(sum, LIM.opv * R.mzp); z.opv = part(z.b.opv, R.opv); }
+    row('h', 'opv', 'ОПВ', z.opv, no('opv') ? zero('не удерживаем') : `${fmt(z.b.opv)} × ${pc(R.opv)}${capTxt(z.b.opv, sum, LIM.opv, 'МЗП')}`,
+      no('opv') ? 'Социальный кодекс, ст. 248 п. 3' : 'Социальный кодекс, ст. 248 и 249');
+    // ВОСМС
+    if (!no('vosms')) { z.b.vosms = Math.min(sum, LIM.vosms * R.mzp); z.vosms = part(z.b.vosms, R.vosms); }
+    row('h', 'vosms', 'ВОСМС', z.vosms, no('vosms') ? zero('не удерживаем') : `${fmt(z.b.vosms)} × ${pc(R.vosms)}${capTxt(z.b.vosms, sum, LIM.vosms, 'МЗП')}`,
+      no('vosms') ? 'Закон об ОСМС, ст. 28 п. 7 и ст. 26' : 'Закон об ОСМС, ст. 28 и 29');
+    // СО: у ГПХ удерживаем с человека, за штат платит организация
+    if (!no('so')) {
+      const raw = sum - z.opv, top = LIM.so * R.mzp;
+      z.b.so = Math.min(gph ? raw : Math.max(raw, R.mzp), top);
+      z.so = part(z.b.so, R.so);
+      const why = raw > top ? ' (не больше 7 МЗП)' : !gph && raw < R.mzp ? ' (не меньше 1 МЗП)' : '';
+      const f = why ? `${fmt(z.b.so)} × ${pc(R.so)}${why}` : z.opv ? `(${fmt(sum)} − ${fmt(z.opv)}) × ${pc(R.so)}` : `${fmt(sum)} × ${pc(R.so)}`;
+      row(gph ? 'h' : 'o', 'so', 'СО', z.so, f, `Социальный кодекс, ст. 244 и 245 п. ${gph ? 3 : 1}`);
+    } else row(gph ? 'h' : 'o', 'so', 'СО', 0, zero(gph ? 'не удерживаем' : 'не платим'), 'Социальный кодекс, ст. 243');
+    if (!gph) z.soOrg = z.so;
+    // ИПН. Порядок вычетов: штат ст. 401 п. 3 (сначала базовый), ГПХ ст. 439 п. 2 (сначала социальный)
+    const soHeld = gph ? z.so : 0, after = sum - z.opv - z.vosms - soHeld, b30 = p.base ? LIM.base * R.mrp : 0;
+    let base = 0;
+    if (gph) { z.soc = Math.min(after, z.socLeft); base = Math.min(after - z.soc, b30); }
+    else { base = Math.min(after, b30); z.soc = Math.min(after - base, z.socLeft); }
+    z.tax = after - base - z.soc; z.base = base;
+    const L = LIM.ipn * R.mrp, low = Math.max(0, Math.min(z.tax, L - inc)), high = z.tax - low;
+    z.ipn = part(low, 1000) + part(high, 1500);
+    const minus = [z.opv, z.vosms, soHeld].filter(Boolean).map(v => ` − ${fmt(v)}`).join('')
+      + (base ? ` − ${fmt(base)} по вычету 30 МРП` : '') + (z.soc ? ` − ${fmt(z.soc)} по вычету ${fmt(SOC[p.soc])} МРП` : '');
+    row('h', 'ipn', 'ИПН', z.ipn, !z.tax ? `${fmt(sum)}${minus} = 0, облагать нечего`
+      : high ? `облагаемый доход ${fmt(z.tax)}: ${fmt(low)} × 10\u00a0% + ${fmt(high)} × 15\u00a0%, доход с начала года больше 8 500 МРП`
+      : `${minus ? `(${fmt(sum)}${minus})` : fmt(sum)} × 10\u00a0%`,
+      `Налоговый кодекс, ст. 363, 402, ${base ? '403, ' : ''}${z.soc ? '404, ' : ''}439 п. ${gph ? 2 : 1}`,
+      SOC[p.soc] ? `Остаток вычета ${fmt(SOC[p.soc])} МРП на этот год: ${fmt(z.socLeft - z.soc)} ₸` : '');
+    z.held = z.opv + z.vosms + soHeld + z.ipn; z.net = sum - z.held;
+
+    if (!gph) {
+      // ОПВР
+      const old = !!p.b75, off = no('opvr') || old;
+      if (!off) { z.b.opvr = Math.min(Math.max(sum, R.mzp), LIM.opvr * R.mzp); z.opvr = part(z.b.opvr, R.opvr); }
+      row('o', 'opvr', 'ОПВР', z.opvr, old ? 'не платим: родился до 1 января 1975 года' : off ? zero('не платим')
+        : `${fmt(z.b.opvr)} × ${pc(R.opvr)}${sum < R.mzp ? ' (не меньше 1 МЗП)' : capTxt(z.b.opvr, sum, LIM.opvr, 'МЗП')}`, off ? 'Социальный кодекс, ст. 248 п. 6' : 'Социальный кодекс, ст. 251');
+      // ООСМС
+      if (!no('vosms')) { z.b.oosms = Math.min(sum, LIM.oosms * R.mzp); z.oosms = part(z.b.oosms, R.oosms); }
+      row('o', 'oosms', 'ООСМС', z.oosms, no('vosms') ? zero('не платим') : `${fmt(z.b.oosms)} × ${pc(R.oosms)}${capTxt(z.b.oosms, sum, LIM.oosms, 'МЗП')}`,
+        no('vosms') ? 'Закон об ОСМС, ст. 27 п. 3' : 'Закон об ОСМС, ст. 27 и 29');
+      // Социальный налог
+      const net = sum - z.opv - z.vosms, min = LIM.snMin * R.mrp;
+      if (mode === 'ip') {
+        z.sn = R.mrp;
+        row('o', 'sn', 'СН', z.sn, `1 МРП за работника`, 'Налоговый кодекс, ст. 557 п. 3',
+          m === 12 && RULES[y + 1] ? `МРП берут на дату уплаты. Если платите в январе, это ${fmt(RULES[y + 1].mrp)} ₸` : '');
+      } else if (mode === 'none') row('o', 'sn', 'СН', 0, 'не платим на этом режиме', 'Налоговый кодекс, ст. 555 п. 2');
+      else {
+        z.b.sn = hd ? net : Math.max(net, min); z.sn = part(z.b.sn, R.sn);
+        const m2 = [z.opv, z.vosms].filter(Boolean).map(v => ` − ${fmt(v)}`).join('');
+        row('o', 'sn', 'СН', z.sn, z.b.sn > net ? `${fmt(min)} × ${pc(R.sn)} (не меньше 14 МРП)` : `${m2 ? `(${fmt(sum)}${m2})` : fmt(sum)} × ${pc(R.sn)}`,
+          'Налоговый кодекс, ст. 556 и 557',
+          z.b.sn > net && sum > min ? `Уточнить: если сравнивать с 14 МРП сумму до вычета ОПВ и ВОСМС, СН будет ${fmt(part(net, R.sn))} ₸` : '');
+      }
+      z.org = z.soOrg + z.opvr + z.oosms + z.sn;
+    }
+    return z;
+  }
+
+  // Все 12 месяцев подряд: вычет и порог 8 500 МРП считаются с начала года
+  function year(p, y, mode) {
+    const prev = (p.prev || {})[y] || {};
+    let inc = Math.max(0, +prev.inc || 0), used = Math.max(0, +prev.soc || 0);
+    const out = [];
+    for (let m = 1; m <= 12; m++) { const r = month(p, y, m, mode, inc, used); inc += r.tax; used += r.soc; out.push(r); }
+    return out;
+  }
+  const quarter = (p, y, q, mode) => year(p, y, mode).slice(q * 3 - 3, q * 3);
+
+  // Строки декларации. Каждая: [номер, название, [м1, м2, м3], итог]
+  function form(org, y, q) {
+    const all = org.people.map(p => quarter(p, y, q, org.mode)), R = RULES[y];
+    const s = f => { const v = [0, 1, 2].map(i => all.reduce((a, r) => a + f(r[i]), 0)); return [...v, v[0] + v[1] + v[2]]; };
+    const self = org.mode === 'ip' && org.self !== false ? 2 * R.mrp : 0;
+    const sn = s(r => r.sn).map((v, i) => v + (i < 3 ? self : 3 * self));
+    const pay = [
+      ['200.00.001', 'ИПН', s(r => r.ipn)], ['200.00.002', 'ОПВ', s(r => r.opv)],
+      ...(org.mode === 'none' ? [] : [[org.mode === 'ip' ? '200.00.007' : '200.00.005', 'Социальный налог', sn]]),
+      ['200.00.008', 'СО, социальные отчисления', s(r => r.so)], ['200.00.010', 'ООСМС, отчисления организации', s(r => r.oosms)],
+      ['200.00.011', 'ВОСМС, взносы людей', s(r => r.vosms)], ['200.00.013', 'ОПВР', s(r => r.opvr)]
+    ];
+    const total = [0, 1, 2, 3].map(i => pay.reduce((a, r) => a + r[2][i], 0));
+    const base = [
+      ['200.01.001', 'Начислено доходов, всего', s(r => r.sum)], ['200.01.001 A', 'из них работникам', s(r => r.gph ? 0 : r.sum)],
+      ['200.01.001 E', 'из них по ГПХ', s(r => r.gph ? r.sum : 0)], ['200.01.003', 'Исчисленный ИПН', s(r => r.ipn)],
+      ['200.01.008', 'Облагаемый доход', s(r => r.tax)], ['200.01.009', 'Доход для ОПВ', s(r => r.b.opv)],
+      ['200.01.011', 'Доход для ОПВР', s(r => r.b.opvr)], ...(org.mode === 'jur' ? [['200.01.016', 'Доход для соцналога', s(r => r.b.sn)]] : []),
+      ['200.01.017', 'Доход для СО', s(r => r.b.so)], ['200.01.019', 'Доход для ООСМС', s(r => r.b.oosms)], ['200.01.020', 'Доход для ВОСМС', s(r => r.b.vosms)]
+    ];
+    const sum = f => all.reduce((a, r) => a + f(r[0]) + f(r[1]) + f(r[2]), 0);
+    return { pay, total, base, sum: { gross: sum(r => r.sum), held: sum(r => r.held), net: sum(r => r.net), org: sum(r => r.org) + 3 * self } };
+  }
+  return { RULES, LIM, STATUS, SOC, MONTHS, fmt, ym, quarter, form };
+})();
+</script>
+<script>
+{
+/* ===== ХРАНЕНИЕ. Чтобы хранить не в браузере, а, например, в Google, заменить только этот объект. ===== */
+const store = {
+  key: 'zp-kz-1', ok: true,
+  load() { try { return JSON.parse(localStorage.getItem(this.key)); } catch { return null; } },
+  save(s) { try { localStorage.setItem(this.key, JSON.stringify(s)); this.ok = true; } catch { this.ok = false; } }
+};
+/* ===== СТРАНИЦА ===== */
+const $ = id => document.getElementById(id), { fmt, ym, MONTHS, STATUS, SOC, RULES } = ZP;
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const num = s => { const v = parseFloat(String(s).replace(/[^\d.,]/g, '').replace(',', '.')); return isFinite(v) ? Math.round(v) : 0; };
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const person = (type, o) => ({ id: uid(), name: '', type, status: 'norm', base: type === 'staff', soc: '0', b75: false, opvAsk: false, pay: {}, hd: {}, prev: {}, ...o });
+const newOrg = name => ({ id: uid(), name, mode: 'jur', self: true, people: [] });
+const now = new Date();
+const start = () => {
+  const y = Math.min(2027, Math.max(2026, now.getFullYear())), q = Math.floor(now.getMonth() / 3) + 1, a = q * 3 - 2, o = newOrg('Моя организация');
+  o.people = [
+    person('staff', { name: 'Айгуль Примерова', pay: { [ym(y, a)]: 180000, [ym(y, a + 1)]: 180000, [ym(y, a + 2)]: 180000 } }),
+    person('gph', { name: 'Игорь Образцов', soc: '882', pay: { [ym(y, a + 2)]: 20000 } }),
+    person('gph', { name: 'Марат Выдуманный', status: 'age', pay: { [ym(y, a + 2)]: 60000 } })];
+  return { v: 1, y, q, cur: o.id, demo: true, orgs: [o] };
+};
+const valid = s => s && s.v === 1 && Array.isArray(s.orgs) && s.orgs.length && s.orgs.every(o => o && Array.isArray(o.people)) && RULES[s.y];
+let S = store.load(), open = new Set(), tab = {};
+if (!valid(S)) S = start();
+const org = () => S.orgs.find(o => o.id === S.cur) || S.orgs[0];
+const months = () => [S.q * 3 - 2, S.q * 3 - 1, S.q * 3];
+const save = () => { store.save(S); $('nosave').hidden = store.ok; };
+const opt = (v, t, cur) => `<option value="${v}"${v === cur ? ' selected' : ''}>${t}</option>`;
+
+let timer, undo;
+const toast = (t, back) => {
+  const b = $('toast').lastElementChild; $('toast').firstElementChild.textContent = t; undo = back; b.hidden = !back; $('toast').hidden = false;
+  clearTimeout(timer); timer = setTimeout(() => { $('toast').hidden = true; }, back ? 7000 : 2200);
+};
+const copy = async (t, msg) => {
+  let ok = false;
+  try { await navigator.clipboard.writeText(t); ok = true; } catch {
+    const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.append(a); a.select();
+    try { ok = document.execCommand('copy'); } catch {} a.remove();
+  }
+  toast(ok ? msg : 'Браузер не дал скопировать');
+};
+const back = () => { const was = JSON.stringify(S), o = new Set(open); return () => { S = JSON.parse(was); open = o; draw(); }; };
+
+const SOCT = { 0: 'Нет', 882: '882 МРП', 1764: '2 × 882 МРП, двое детей', 2646: '3 × 882 МРП, трое детей', 5000: '5 000 МРП', 5882: '5 000 + 882 МРП' };
+const card = p => {
+  const g = p.type === 'gph', on = open.has(p.id), id = p.id, pv = (p.prev || {})[S.y] || {}, st = STATUS[p.status] || STATUS.norm;
+  return `<div class="man" data-id="${id}">
+  <button class="sum" data-a="open" aria-expanded="${on}"><span><b data-o="name"></b><span class="net" data-o="net"></span><small data-o="kind"></small><small data-o="gross"></small><i></i></span></button>
+  ${!on ? '' : `<div class="body">
+    <div class="two"><label class="f"><span>Имя</span><input type="text" id="n-${id}" data-f="name" value="${esc(p.name)}" autocomplete="off"></label>
+    <div class="f"><span>Как работает</span><div class="seg"><button data-a="staff" aria-pressed="${!g}">Штат</button><button data-a="gph" aria-pressed="${g}">ГПХ</button></div></div></div>
+    <span class="cap2">Начислено до удержаний, ₸</span>
+    <div class="m3">${months().map(m => { const k = ym(S.y, m); return `<div><label class="cap2" for="p-${id}-${k}">${MONTHS[m - 1]}</label><input type="text" inputmode="numeric" id="p-${id}-${k}" data-pay="${k}" value="${p.pay[k] ? fmt(p.pay[k]) : ''}" placeholder="0" autocomplete="off">${g ? '' : `<label class="chk"><input type="checkbox" id="h-${id}-${k}" data-hd="${k}"${p.hd[k] ? ' checked' : ''}><span>принят или уволен</span></label>`}</div>`; }).join('')}</div>
+    <button class="lnk" data-a="same">Первую сумму на все три месяца</button>
+    <div class="two"><label class="f"><span>Льгота</span><select id="s-${id}" data-f="status">${Object.entries(STATUS).map(([v, s]) => opt(v, s.t, p.status)).join('')}</select></label>
+    <label class="f"><span>Социальный вычет за год</span><select id="v-${id}" data-f="soc">${Object.keys(SOC).map(v => opt(v, SOCT[v], p.soc)).join('')}</select></label></div>
+    ${st.soc && p.soc === '0' ? `<p class="hint">При этой льготе положен вычет ${fmt(st.soc)} МРП, если есть заявление и документы.</p>` : ''}
+    <label class="chk"><input type="checkbox" id="b-${id}" data-f="base"${p.base ? ' checked' : ''}><span>Вычет 30 МРП в месяц, есть заявление</span></label>
+    ${p.status === 'inv12b' ? `<label class="chk"><input type="checkbox" id="o-${id}" data-f="opvAsk"${p.opvAsk ? ' checked' : ''}><span>Подал заявление платить ОПВ</span></label>` : ''}
+    ${g ? '' : `<label class="chk"><input type="checkbox" id="y-${id}" data-f="b75"${p.b75 ? ' checked' : ''}><span>Родился до 1 января 1975 года</span></label>`}
+    <details class="more"${pv.inc || pv.soc ? ' open' : ''}><summary>Было раньше в ${S.y} году</summary>
+      <p style="font-size:14px;color:var(--mut)">Нужно, если месяцы до этого сюда не вносили, а доход большой или вычет уже тратили.</p>
+      <div class="two"><label class="f"><span>Облагаемый доход, ₸</span><input type="text" inputmode="numeric" id="i-${id}" data-prev="inc" value="${pv.inc ? fmt(pv.inc) : ''}" placeholder="0"></label>
+      <label class="f"><span>Потрачено социального вычета, ₸</span><input type="text" inputmode="numeric" id="u-${id}" data-prev="soc" value="${pv.soc ? fmt(pv.soc) : ''}" placeholder="0"></label></div></details>
+    <div class="how"><div class="seg" data-o="tabs"></div><div data-o="how"></div></div>
+    <div class="btns" style="margin-top:12px"><button class="btn" data-a="dup">Ещё такой же</button><button class="btn" data-a="del">Удалить</button></div>
+  </div>`}</div>`;
+};
+const line = r => `<div class="ln"><b>${r.t}</b><b>${fmt(r.v)}</b><span>${r.f}</span><small>${r.law}</small>${r.note ? `<small class="n">${r.note}</small>` : ''}</div>`;
+const how = (r, g) => !r.sum ? '<p style="padding:6px 0 8px">В этом месяце сумма не введена.</p>'
+  : `<h4>Удерживаем с человека</h4>${r.rows.filter(x => x.g === 'h').map(line).join('')}<div class="ln tot"><b>На руки</b><b>${fmt(r.net)}</b></div>`
+  + (g ? '' : `<h4 style="margin-top:18px">Платит организация сверху</h4>${r.rows.filter(x => x.g === 'o').map(line).join('')}<div class="ln tot"><b>Всего сверху</b><b>${fmt(r.org)}</b></div>`);
+
+// Только цифры: поля ввода не трогаем, чтобы не сбивать набор
+const calc = () => {
+  const o = org(), F = ZP.form(o, S.y, S.q), M = months();
+  $('cap').textContent = `На руки за ${S.q} квартал ${S.y}`;
+  $('net').textContent = fmt(F.sum.net) + '\u00a0₸';
+  $('gross').textContent = fmt(F.sum.gross); $('held').textContent = fmt(F.sum.held); $('org').textContent = fmt(F.sum.org);
+  for (const el of document.querySelectorAll('.man')) {
+    const p = o.people.find(x => x.id === el.dataset.id), r = ZP.quarter(p, S.y, S.q, o.mode), g = p.type === 'gph', put = (k, t) => { el.querySelector(`[data-o=${k}]`).textContent = t; };
+    const s = k => r[0][k] + r[1][k] + r[2][k];
+    put('name', p.name || 'Без имени'); put('net', fmt(s('net'))); put('gross', 'из ' + fmt(s('sum')));
+    put('kind', (g ? 'ГПХ' : 'Штат') + (p.status !== 'norm' ? ', ' + (STATUS[p.status] || STATUS.norm).t.toLowerCase() : ''));
+    if (!open.has(p.id)) continue;
+    const last = r[2].sum ? 2 : r[1].sum ? 1 : r[0].sum ? 0 : 2, t = tab[p.id] ?? last;
+    el.querySelector('[data-o=tabs]').innerHTML = M.map((m, i) => `<button data-tab="${i}" aria-pressed="${i === t}">${MONTHS[m - 1]}</button>`).join('');
+    el.querySelector('[data-o=how]').innerHTML = how(r[t], g);
+  }
+  const lab = [...M.map(m => MONTHS[m - 1].slice(0, 3)), 'итого'];
+  const frow = ([n, t, v], c = '') => `<div class="ft ${c}"><div>${n ? `<b>${n}</b>` : ''}${t}</div><div class="c4">${v.map((x, i) => `<button data-copy="${x}" aria-label="${t}, ${lab[i]}: ${x}"><small>${lab[i]}</small>${fmt(x)}</button>`).join('')}</div></div>`;
+  $('form').innerHTML = F.pay.map(r => frow(r)).join('') + frow(['', 'Всего к уплате', F.total], 'all') + '<h3>Приложение 200.01</h3>' + F.base.map(r => frow(r)).join('');
+};
+const draw = () => {
+  const o = org(); S.cur = o.id;
+  $('orgsel').innerHTML = S.orgs.map(x => opt(x.id, esc(x.name || 'Без названия'), S.cur)).join('');
+  $('years').innerHTML = Object.keys(RULES).map(y => `<button data-y="${y}" aria-pressed="${+y === S.y}">${y}</button>`).join('');
+  $('quarters').innerHTML = [1, 2, 3, 4].map(q => `<button data-q="${q}" aria-pressed="${q === S.q}">${q} кв.</button>`).join('');
+  $('demo').hidden = !S.demo;
+  $('list').innerHTML = o.people.map(card).join('') || '<p style="padding:14px 0;border-top:1.5px solid var(--line)">Пока никого. Добавьте сотрудника или человека по ГПХ.</p>';
+  $('orgname').value = o.name; $('orgmode').value = o.mode; $('orgself').checked = o.self !== false; $('selfbox').hidden = o.mode !== 'ip'; $('orgdel').hidden = S.orgs.length < 2;
+  calc(); save();
+};
+const focus = id => { const e = $(id); if (e) { e.focus(); e.scrollIntoView({ block: 'center' }); } };
+
+$('years').onclick = e => { const b = e.target.closest('[data-y]'); if (b) { S.y = +b.dataset.y; draw(); } };
+$('quarters').onclick = e => { const b = e.target.closest('[data-q]'); if (b) { S.q = +b.dataset.q; tab = {}; draw(); } };
+$('orgsel').onchange = e => { S.cur = e.target.value; open.clear(); draw(); };
+$('orgname').oninput = e => { org().name = e.target.value; $('orgsel').selectedOptions[0].textContent = e.target.value || 'Без названия'; save(); };
+$('orgmode').onchange = e => { org().mode = e.target.value; draw(); };
+$('orgself').onchange = e => { org().self = e.target.checked; draw(); };
+$('orgadd').onclick = () => { const o = newOrg('Организация ' + (S.orgs.length + 1)); S.orgs.push(o); S.cur = o.id; S.demo = false; open.clear(); draw(); $('orgname').focus(); $('orgname').select(); };
+$('orgdel').onclick = () => { const u = back(), n = org().name; S.orgs = S.orgs.filter(o => o.id !== S.cur); S.cur = S.orgs[0].id; open.clear(); draw(); toast(`Удалено: ${n}`, u); };
+$('clear').onclick = () => { const u = back(); S.demo = false; org().people = []; open.clear(); draw(); toast('Пример убран', u); };
+const add = type => { const p = person(type); org().people.push(p); open = new Set([p.id]); draw(); focus('n-' + p.id); };
+$('addS').onclick = () => add('staff'); $('addG').onclick = () => add('gph');
+
+$('list').onclick = e => {
+  const b = e.target.closest('button'), el = e.target.closest('.man'); if (!b || !el) return;
+  const o = org(), p = o.people.find(x => x.id === el.dataset.id), a = b.dataset.a;
+  if (b.dataset.tab) { tab[p.id] = +b.dataset.tab; calc(); return; }
+  if (a === 'open') { open.has(p.id) ? open.delete(p.id) : open.add(p.id); draw(); }
+  if (a === 'staff' || a === 'gph') { if (p.type !== a) { p.type = a; p.base = a === 'staff'; draw(); } }
+  if (a === 'same') { const k = months().map(m => ym(S.y, m)), v = k.map(x => p.pay[x]).find(Boolean); if (v) { k.forEach(x => { p.pay[x] = v; }); draw(); } else toast('Сначала введите сумму'); }
+  if (a === 'dup') { const c = { ...JSON.parse(JSON.stringify(p)), id: uid(), name: '' }; o.people.splice(o.people.indexOf(p) + 1, 0, c); open = new Set([c.id]); draw(); focus('n-' + c.id); }
+  if (a === 'del') { const u = back(); o.people = o.people.filter(x => x !== p); draw(); toast(`Удалено: ${p.name || 'без имени'}`, u); }
+};
+$('list').oninput = e => {
+  const t = e.target, p = org().people.find(x => x.id === t.closest('.man').dataset.id), d = t.dataset;
+  if (d.f === 'name') p.name = t.value;
+  else if (d.pay) { p.pay[d.pay] = num(t.value); tab[p.id] = months().findIndex(m => ym(S.y, m) === d.pay); }
+  else if (d.prev) { p.prev[S.y] = { ...p.prev[S.y], [d.prev]: num(t.value) }; }
+  else return;
+  calc(); save();
+};
+$('list').onchange = e => {
+  const t = e.target, p = org().people.find(x => x.id === t.closest('.man').dataset.id), d = t.dataset;
+  if (d.hd) { p.hd[d.hd] = t.checked; tab[p.id] = months().findIndex(m => ym(S.y, m) === d.hd); calc(); save(); }
+  else if (t.type === 'checkbox') { p[d.f] = t.checked; calc(); save(); }
+  else if (t.tagName === 'SELECT') { p[d.f] = t.value; draw(); $(t.id)?.focus(); }
+  else if (d.pay || d.prev) { const v = num(t.value); t.value = v ? fmt(v) : ''; }
+};
+$('form').onclick = e => { const b = e.target.closest('[data-copy]'); if (b) copy(b.dataset.copy, `Скопировано: ${fmt(b.dataset.copy)}`); };
+$('copyall').onclick = () => {
+  const F = ZP.form(org(), S.y, S.q), r = [['Строка', 'Что', ...months().map(m => MONTHS[m - 1]), 'Итого'], ...F.pay.map(([a, b, c]) => [a, b, ...c]), ['', 'Всего к уплате', ...F.total], ...F.base.map(([a, b, c]) => [a, b, ...c])];
+  copy(r.map(x => x.join('\t')).join('\n'), 'Таблица скопирована, вставьте в Excel');
+};
+$('toast').lastElementChild.onclick = () => { $('toast').hidden = true; undo && undo(); };
+$('exp').onclick = () => copy(JSON.stringify(S), 'Данные скопированы');
+$('impo').onclick = () => { $('impbox').hidden = !$('impbox').hidden; if (!$('impbox').hidden) $('imptext').focus(); };
+$('impgo').onclick = () => {
+  let n; try { n = JSON.parse($('imptext').value); } catch {}
+  if (!valid(n)) { toast('Это не похоже на данные калькулятора'); return; }
+  const u = back(); n.orgs.forEach(o => { o.people = o.people.map(p => ({ ...person(p.type === 'gph' ? 'gph' : 'staff'), ...p, id: uid() })); o.id = String(o.id).replace(/\W/g, ''); });
+  n.cur = String(n.cur).replace(/\W/g, ''); n.demo = false; n.q = Math.min(4, Math.max(1, +n.q || 1)); S = n; open.clear(); $('imptext').value = ''; $('impbox').hidden = true; draw(); toast('Данные загружены', u);
+};
+const R6 = RULES[2026], R7 = RULES[2027], p1 = v => String(v / 100).replace('.', ',') + ' %';
+$('rates').innerHTML = [
+  ['МРП', fmt(R6.mrp), fmt(R7.mrp)], ['МЗП', fmt(R6.mzp), fmt(R7.mzp)],
+  ['ОПВ<small>с человека, до 50 МЗП</small>', p1(R6.opv), p1(R7.opv)], ['ВОСМС<small>с человека, до 20 МЗП</small>', p1(R6.vosms), p1(R7.vosms)],
+  ['ИПН<small>выше 8 500 МРП за год 15 %</small>', '10 %', '10 %'], ['СО<small>штат: от 1 до 7 МЗП. ГПХ: с человека, до 7 МЗП</small>', p1(R6.so), p1(R7.so)],
+  ['ОПВР<small>за штат, от 1 до 50 МЗП</small>', p1(R6.opvr), p1(R7.opvr)], ['ООСМС<small>за штат, до 40 МЗП</small>', p1(R6.oosms), p1(R7.oosms)],
+  ['Соцналог<small>за штат, не меньше чем с 14 МРП</small>', p1(R6.sn), p1(R7.sn)], ['Вычет 30 МРП в месяц', fmt(30 * R6.mrp), fmt(30 * R7.mrp)],
+  ['Вычет 882 МРП в год', fmt(882 * R6.mrp), fmt(882 * R7.mrp)], ['Вычет 5 000 МРП в год', fmt(5000 * R6.mrp), fmt(5000 * R7.mrp)]
+].map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+if (S.demo && !open.size) open.add(S.orgs[0].people[0]?.id);
+draw();
+// Работа без интернета: страница запоминается в телефоне после первого открытия
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+navigator.storage?.persist?.().catch(() => {});
+}
+</script>
+</body>
+</html>
