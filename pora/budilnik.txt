@@ -8,7 +8,7 @@ function doPost(e) {
     var d = JSON.parse(e.postData.contents);
     if (d.op === 'off') { forget_(); return say_({ ok: true }); }
     if (!/^https:\/\/([a-z0-9-]+\.)*(push\.apple\.com|googleapis\.com|push\.services\.mozilla\.com)\//.test(d.ep)) return say_({ ok: false, error: 'address' });
-    if (d.op === 'test') { var c = send_(d, d.jwt); return say_({ ok: c >= 200 && c < 300, code: c }); }
+    if (d.op === 'test') { var c = send_(d, d.jwt); return say_(c >= 200 && c < 300 ? { ok: true, code: c } : { ok: false, code: c, why: why_ }); }
     if (d.op === 'plan') {
       PropertiesService.getScriptProperties().deleteAllProperties();
       save_(d.wakes || []);
@@ -43,6 +43,7 @@ function tick() {
   } catch (err) { console.log(String(err)); } finally { lock.releaseLock(); }
 }
 
+var why_ = '';                                                  // что ответил Apple, если отказал
 function send_(d, jwt) {
   var h = { TTL: '43200', Urgency: 'high', Topic: 'pora', Authorization: 'vapid t=' + jwt + ', k=' + d.k };
   var o = { method: 'post', headers: h, muteHttpExceptions: true, contentType: 'application/octet-stream' };
@@ -50,11 +51,16 @@ function send_(d, jwt) {
     h['Content-Encoding'] = 'aes128gcm';
     o.payload = Utilities.base64Decode(d.body);
     var c = 0;
-    try { c = UrlFetchApp.fetch(d.ep, o).getResponseCode(); } catch (err) { console.log(String(err)); }
+    try { c = ask_(d.ep, o); } catch (err) { why_ = String(err); console.log(why_); }
     if (c && c !== 400) return c;
     delete h['Content-Encoding']; delete o.payload;            // запасной ход: сигнал совсем без содержимого
   }
-  return UrlFetchApp.fetch(d.ep, o).getResponseCode();
+  return ask_(d.ep, o);
+}
+function ask_(url, o) {
+  var r = UrlFetchApp.fetch(url, o);
+  why_ = String(r.getContentText()).slice(0, 200);
+  return r.getResponseCode();
 }
 
 // Одна запись хранилища Google вмещает 9 КБ, поэтому список режем на куски.

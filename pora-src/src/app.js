@@ -261,7 +261,7 @@
   async function trial() {
     if (!goodUrl(st.set.url)) { var c = Pora.digest(st.tasks, Date.now()); await reg.showNotification(c.title, { body: c.body, tag: c.tag, icon: 'icon-180.png', lang: 'ru' }); return say('Так будет выглядеть уведомление'); }
     say('Посылаю сигнал. Закройте программу и подождите несколько секунд');
-    try { var r = await post(await PoraPush.test({ key: await key(), sub: sub.toJSON(), url: pageUrl() })); if (!r.ok) say('Сигнал не прошёл, код ' + (r.code || r.error)); } catch (e) { say('Нет связи с будильником'); }
+    try { var r = await post(await PoraPush.test({ key: await key(), sub: sub.toJSON(), url: pageUrl() })); if (!r.ok) say('Сигнал не прошёл, код ' + (r.code || r.error) + (r.why ? ' ' + r.why : '')); } catch (e) { say('Нет связи с будильником'); }
   }
   async function lastSignal() { try { var r = await (await caches.open(DATA)).match('signal'); return r ? +(await r.text()) : 0; } catch (e) { return 0; } }
   function clock(ms) { var d = new Date(ms); return Pora.when(Pora.today(ms), Pora.today()) + ' в ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }

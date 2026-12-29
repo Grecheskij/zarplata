@@ -272,7 +272,7 @@ var Pora = (function () {
   return { add: add, diff: diff, today: today, at: at, wday: wday, WD: WD, MON: MON, parts: parts, isDate: isDate, isTime: isTime, plural: plural, days: days, dateText: dateText, when: when, everyText: everyText, leadText: leadText, eff: eff, last: last, open: open, next: next, state: state, progress: progress, complete: complete, skip: skip, snooze: snooze, book: book, timeOf: timeOf, board: board, digest: digest, wakes: wakes, parse: parse, make: make, copy: copy, order: order };
 })();
 
-const BOX = 'pora-app-0.4', DATA = 'pora-data';
+const BOX = 'pora-app-0.5', DATA = 'pora-data';
 const FILES = ['./', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(BOX).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('pora-app-') && x !== BOX).map(x => caches.delete(x)))).then(() => self.clients.claim())));

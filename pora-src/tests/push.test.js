@@ -21,7 +21,7 @@ const PP = require('../src/push.js'), P = require('../src/engine.js');
   const box = { console, JSON, String, Date: D, PropertiesService: { getScriptProperties: () => props }, LockService: { getScriptLock: () => ({ waitLock() {}, tryLock: () => true, releaseLock() {} }) },
     ScriptApp: { getProjectTriggers: () => trig, newTrigger: f => ({ timeBased: () => ({ everyMinutes: m => ({ create: () => trig.push({ f, m }) }) }) }), deleteTrigger: t => trig = trig.filter(x => x !== t) },
     ContentService: { MimeType: { JSON: 1 }, createTextOutput: t => ({ setMimeType: () => JSON.parse(t) }) }, Utilities: { base64Decode: s => [...Buffer.from(s, 'base64')] },
-    UrlFetchApp: { fetch: (u, o) => { const c = reply(o); sent.push({ u, o: { ...o, headers: { ...o.headers } }, c, at: clock }); return { getResponseCode: () => c }; } } };
+    UrlFetchApp: { fetch: (u, o) => { const c = reply(o); sent.push({ u, o: { ...o, headers: { ...o.headers } }, c, at: clock }); return { getResponseCode: () => c, getContentText: () => '' }; } } };
   vm.createContext(box); vm.runInContext(fs.readFileSync(path.join(__dirname, '../sender/budilnik.gs'), 'utf8'), box);
   const post = o => box.doPost({ postData: { contents: JSON.stringify(o) } });
 

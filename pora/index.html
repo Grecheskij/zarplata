@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Пора</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uaQg6NmuGZuImg9ARU5YMGSzuNcJZMnb4qIKM5dkkbA='; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1PIeHPDk1q5hUtHUHsFWNyL0cb0GkiEsPOYJqcQzgfY='; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no,date=no,address=no">
@@ -477,7 +477,7 @@ var PoraPush = (function () {
 /* «Пора»: экран. Дела лежат в localStorage этого телефона, копия для уведомлений в Cache Storage. */
 (function () {
   'use strict';
-  var KEY = 'pora-state', KKEY = 'pora-key', SKEY = 'pora-sync', DATA = 'pora-data', VER = '0.4';
+  var KEY = 'pora-state', KKEY = 'pora-key', SKEY = 'pora-sync', DATA = 'pora-data', VER = '0.5';
   var AREAS = [['home', 'Дом'], ['health', 'Здоровье'], ['work', 'Работа'], ['other', 'Другое']];
   var $ = function (s) { return document.querySelector(s); }, main = $('#main'), sheet = $('#sheet'), toastEl = $('#toast');
   var IDEAS = ['Сменить постельное бельё раз в 2 недели', 'Почистить пылесос раз в неделю', 'Полить цветы каждые 3 дня', 'Сменить зубную щётку раз в квартал', 'Осмотр у стоматолога раз в полгода, предупредить за 2 недели', 'Передать показания счётчиков каждое 20 число', 'Сдать отчёт раз в квартал, предупредить за неделю'];
@@ -737,7 +737,7 @@ var PoraPush = (function () {
   async function trial() {
     if (!goodUrl(st.set.url)) { var c = Pora.digest(st.tasks, Date.now()); await reg.showNotification(c.title, { body: c.body, tag: c.tag, icon: 'icon-180.png', lang: 'ru' }); return say('Так будет выглядеть уведомление'); }
     say('Посылаю сигнал. Закройте программу и подождите несколько секунд');
-    try { var r = await post(await PoraPush.test({ key: await key(), sub: sub.toJSON(), url: pageUrl() })); if (!r.ok) say('Сигнал не прошёл, код ' + (r.code || r.error)); } catch (e) { say('Нет связи с будильником'); }
+    try { var r = await post(await PoraPush.test({ key: await key(), sub: sub.toJSON(), url: pageUrl() })); if (!r.ok) say('Сигнал не прошёл, код ' + (r.code || r.error) + (r.why ? ' ' + r.why : '')); } catch (e) { say('Нет связи с будильником'); }
   }
   async function lastSignal() { try { var r = await (await caches.open(DATA)).match('signal'); return r ? +(await r.text()) : 0; } catch (e) { return 0; } }
   function clock(ms) { var d = new Date(ms); return Pora.when(Pora.today(ms), Pora.today()) + ' в ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
