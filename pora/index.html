@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Пора</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-V21OPrHEdH8HiL39I/nxG8AAesq/l0BfQI6VN5oduvw='; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uaQg6NmuGZuImg9ARU5YMGSzuNcJZMnb4qIKM5dkkbA='; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no,date=no,address=no">
@@ -477,7 +477,7 @@ var PoraPush = (function () {
 /* «Пора»: экран. Дела лежат в localStorage этого телефона, копия для уведомлений в Cache Storage. */
 (function () {
   'use strict';
-  var KEY = 'pora-state', KKEY = 'pora-key', SKEY = 'pora-sync', DATA = 'pora-data', VER = '0.3';
+  var KEY = 'pora-state', KKEY = 'pora-key', SKEY = 'pora-sync', DATA = 'pora-data', VER = '0.4';
   var AREAS = [['home', 'Дом'], ['health', 'Здоровье'], ['work', 'Работа'], ['other', 'Другое']];
   var $ = function (s) { return document.querySelector(s); }, main = $('#main'), sheet = $('#sheet'), toastEl = $('#toast');
   var IDEAS = ['Сменить постельное бельё раз в 2 недели', 'Почистить пылесос раз в неделю', 'Полить цветы каждые 3 дня', 'Сменить зубную щётку раз в квартал', 'Осмотр у стоматолога раз в полгода, предупредить за 2 недели', 'Передать показания счётчиков каждое 20 число', 'Сдать отчёт раз в квартал, предупредить за неделю'];
@@ -551,7 +551,7 @@ var PoraPush = (function () {
   }
   function installTip() {
     if (standalone() || !iphone()) return '';
-    return '<section class="tip"><b>Сначала поставьте иконку</b><p>У иконки своя память. Дела, записанные здесь, в браузере, в неё не попадут.</p><ol><li>Нажмите «Поделиться» внизу экрана.</li><li>Выберите «На экран „Домой“» и «Добавить».</li><li>Откройте «Пора» с экрана телефона.</li></ol></section>';
+    return '<section class="tip"><b>Сначала поставьте иконку</b><p>У иконки своя память. Дела, записанные здесь, в браузере, в неё не попадут.</p><ol><li>Нажмите «Поделиться» внизу экрана. Если её нет, она под кнопкой с тремя точками.</li><li>Выберите «На экран „Домой“» и «Добавить».</li><li>Откройте «Пора» с экрана телефона.</li></ol></section>';
   }
   function ideas() {
     return '<h2>Начните с готового или нажмите плюс</h2><div class="card">' + IDEAS.map(function (x, i) {
