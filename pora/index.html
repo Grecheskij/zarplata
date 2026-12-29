@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Пора</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sqoegETAQD1QIztPH7iiatJS3tz5NI1fVbH3x8jIY2o='; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no,date=no,address=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Пора">
+<meta name="theme-color" content="#eef0f3" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0f1217" media="(prefers-color-scheme:dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<style>
+:root{color-scheme:light;--bg:#eef0f3;--card:#fff;--ink:#14171c;--mut:#5a6270;--line:#e3e6eb;--soft:#e4e7ec;--go:#ff6a2b;--on:#14171c;--btn:#14171c;--btnt:#fff;--over:#c2330a;--home:#0c8263;--health:#cf2f66;--work:#2a5bd7;--other:#7d6312}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1217;--card:#1a1f27;--ink:#eff2f6;--mut:#a0a9b8;--line:#2a313c;--soft:#262d38;--go:#ff7a40;--btn:#eff2f6;--btnt:#14171c;--over:#ff8f6b;--home:#4bd0a6;--health:#ff86ad;--work:#93b2ff;--other:#dcbd5e}}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font:17px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",Roboto,Arial,sans-serif;font-variant-numeric:tabular-nums;min-height:100vh;padding:env(safe-area-inset-top,0) 0 calc(104px + env(safe-area-inset-bottom,0px));overflow-x:hidden}
+body.lock{overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit;border:0;background:none;border-radius:0}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;text-align:left}
+:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.top,main,.dock,.in{max-width:560px;margin:0 auto;width:100%}
+.top{display:flex;justify-content:space-between;align-items:flex-end;padding:18px 20px 6px}
+.top p{color:var(--mut);font-size:15px}
+.top p::first-letter{text-transform:uppercase}
+h1{font-size:34px;line-height:1.1;letter-spacing:-.022em;font-weight:750}
+.gear{position:relative;width:44px;height:44px;display:grid;place-items:center;border-radius:22px;background:var(--card);flex:none}
+.gear svg{width:22px;height:22px}
+.gear i{position:absolute;top:3px;right:3px;width:10px;height:10px;border-radius:5px;background:var(--go)}
+main{padding:6px 16px 0}
+h2{font-size:15px;font-weight:650;color:var(--mut);margin:20px 4px 8px}
+.card{background:var(--card);border-radius:18px;overflow:hidden;list-style:none}
+/* дело: кольцо показывает, сколько прошло до срока, и оно же кнопка «сделано» */
+.row{display:flex;align-items:stretch;--c:var(--other)}
+.row+.row .body{border-top:1px solid var(--line)}
+.home{--c:var(--home)}.health{--c:var(--health)}.work{--c:var(--work)}.other{--c:var(--other)}
+.ring{flex:none;width:58px;display:grid;place-items:center;color:var(--c)}
+.ring svg{width:30px;height:30px;stroke-width:3}
+.ring .bg{stroke:var(--soft)}
+.ring .ck{stroke:var(--card);stroke-width:2.6;opacity:0}
+.ring .fg{transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dasharray .25s}
+.row.ok .fg{fill:var(--c)}
+.row.ok .ck{opacity:1}
+.body{flex:1;display:flex;gap:10px;align-items:center;padding:12px 14px 12px 0;min-height:62px}
+.txt{flex:1}
+.txt b{display:block;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+.txt span{display:block;font-size:14px;color:var(--mut);margin-top:2px;overflow-wrap:anywhere}
+.txt .nt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+.r{flex:none;font-size:14px;color:var(--mut);text-align:right;max-width:112px}
+.r.ov{color:var(--over);font-weight:600}
+.r.tm{color:var(--ink);font-weight:600;font-size:16px}
+.ok .txt b{color:var(--mut);text-decoration:line-through;text-decoration-thickness:1px}
+.lead{padding:14px 14px 14px 16px;--c:var(--other)}
+.lead+.lead{border-top:1px solid var(--line)}
+.lead b{display:block;font-weight:600}
+.lead p{font-size:14px;color:var(--mut);margin:2px 0 10px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.b{min-height:44px;padding:9px 16px;border-radius:12px;background:var(--soft);font-weight:600;font-size:16px;text-align:center}
+.b.k{background:var(--btn);color:var(--btnt)}
+.b.go{background:var(--go);color:var(--on)}
+.b.w{width:100%}
+.b.red{color:var(--over)}
+.b:disabled{opacity:.45}
+.nil{padding:30px 22px;text-align:center}
+.nil svg{width:64px;height:64px;margin:0 auto 14px;color:var(--home);stroke-width:1.6}
+.nil b{display:block;font-size:20px;letter-spacing:-.01em}
+.nil p{color:var(--mut);margin-top:4px}
+.ex{display:flex;width:100%;align-items:center;gap:12px;padding:12px 16px;min-height:56px}
+.ex+.ex{border-top:1px solid var(--line)}
+.ex div{flex:1}.ex b{display:block;font-weight:600}.ex span{font-size:14px;color:var(--mut)}
+.ex i{font-style:normal;font-weight:600;font-size:15px;padding:6px 12px;border-radius:10px;background:var(--soft)}
+.tip{background:var(--card);border-radius:18px;padding:16px;margin:8px 0 14px}
+.tip b{display:block;font-size:18px;margin-bottom:4px}.tip p{color:var(--mut);font-size:15px;margin-bottom:10px}
+ol{padding-left:22px;font-size:15px}ol li{margin:6px 0}ol li::marker{font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips.scr{flex-wrap:nowrap;overflow-x:auto;margin:8px -16px 0;padding:2px 16px;scrollbar-width:none}
+.chips.scr::-webkit-scrollbar{display:none}
+.c{min-height:40px;padding:8px 14px;border-radius:20px;background:var(--card);font-size:15px;font-weight:550;white-space:nowrap;flex:none}
+.c[aria-pressed=true]{background:var(--btn);color:var(--btnt)}
+.dock{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-around;padding:8px 20px calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 26%);max-width:none;z-index:5}
+.dock button{min-width:112px;min-height:48px;font-weight:600;font-size:16px;color:var(--mut);text-align:center;border-radius:14px}
+.dock button[aria-current=page]{color:var(--ink)}
+.dock b{display:inline-block;min-width:22px;padding:0 6px;margin-left:6px;border-radius:11px;background:var(--go);color:var(--on);font-size:14px;line-height:22px;text-align:center}
+.dock .plus{min-width:64px;width:64px;height:64px;border-radius:32px;background:var(--go);color:var(--on);display:grid;place-items:center;box-shadow:0 6px 18px rgba(255,106,43,.35)}
+.plus svg{width:30px;height:30px;stroke-width:2.6}
+#sheet{position:fixed;inset:0;background:var(--bg);z-index:20;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:env(safe-area-inset-top,0) 0 calc(40px + env(safe-area-inset-bottom,0px));animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(24px);opacity:0}}
+.bar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--bg);padding:8px 8px 6px;z-index:2}
+.bar button{min-height:44px;padding:8px 12px;font-weight:600}
+.bar .k{background:var(--go);color:var(--on);border-radius:12px;padding:8px 18px}
+.bar .k:disabled{opacity:.4}
+.in{padding:0 16px}
+.big{width:100%;font-size:22px;font-weight:600;line-height:1.3;padding:16px;background:var(--card);border-radius:18px;resize:none;display:block;outline-offset:-3px}
+.big::placeholder,textarea::placeholder{color:var(--mut);opacity:.8;font-weight:400}
+.und{margin:10px 4px 0;font-size:15px;color:var(--mut);min-height:21px}
+.und b{color:var(--ink);font-weight:600}
+fieldset{border:0;margin-top:18px}
+legend{font-size:15px;font-weight:650;color:var(--mut);margin:0 4px 8px}
+.seg{display:flex;background:var(--soft);border-radius:13px;padding:3px}
+.seg button{flex:1;min-height:42px;border-radius:10px;text-align:center;font-size:15px;font-weight:600;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink)}
+.ln{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px;min-height:54px;background:var(--card)}
+.ln+.ln,.ln+.opt,.opt+.opt{border-top:1px solid var(--line)}
+.ln input,.ln select{min-height:40px;padding:6px 10px;background:var(--soft);border-radius:10px;font-weight:600;-webkit-appearance:none;appearance:none;text-align:center}
+.ln input[type=number]{width:64px}
+.ln>span{flex:1}.ln small{display:block;color:var(--mut);font-size:14px}
+.opt{display:flex;width:100%;gap:12px;padding:12px 16px;background:var(--card);align-items:center}
+.opt i{flex:none;width:24px;height:24px;border-radius:12px;border:2px solid var(--mut)}
+.opt[aria-checked=true] i{border:8px solid var(--go)}
+.opt b{display:block;font-weight:600}.opt span{font-size:14px;color:var(--mut)}
+.sw{flex:none;width:52px;height:32px;border-radius:16px;background:var(--soft);position:relative;transition:background .15s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:13px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .15s}
+.sw[aria-checked=true]{background:var(--home)}.sw[aria-checked=true]::after{transform:translateX(20px)}
+textarea.no{width:100%;min-height:92px;padding:14px 16px;background:var(--card);border-radius:18px;resize:vertical;display:block;outline-offset:-3px}
+.gap{margin-top:14px}
+.dt{background:var(--card);border-radius:18px;padding:18px 16px;margin-top:4px}
+.dt h3{font-size:24px;line-height:1.2;letter-spacing:-.015em;overflow-wrap:anywhere}
+.dt .a{color:var(--c);font-weight:650;font-size:15px;margin-bottom:4px}
+.dt .s{color:var(--mut);margin-top:6px}
+.dt .n{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);white-space:pre-line;overflow-wrap:anywhere}
+.bd{height:8px;border-radius:4px;background:var(--soft);margin-top:14px;overflow:hidden}.bd i{display:block;height:100%;background:var(--c);border-radius:4px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grid .b{padding:9px 6px}
+.hist{font-size:15px;color:var(--mut);margin:14px 4px 0}
+.st{padding:14px 16px}.st b{display:block;font-size:18px}.st p{color:var(--mut);font-size:15px;margin:3px 0 12px}.st p:last-child{margin-bottom:0}
+.st .good{color:var(--home)}.st .badt{color:var(--over)}
+.st input[type=url],.st textarea{width:100%;min-height:46px;padding:10px 12px;background:var(--soft);border-radius:12px;margin:0 0 10px;font-size:16px}
+.fine{font-size:14px;color:var(--mut);margin:12px 4px 0}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(92px + env(safe-area-inset-bottom,0px));margin:0 auto;max-width:420px;background:var(--btn);color:var(--btnt);border-radius:14px;padding:8px 8px 8px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;z-index:30;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.22)}
+#toast button{min-height:40px;padding:6px 12px;font-weight:700;border-radius:10px;text-decoration:underline;text-underline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div><p id="date"></p><h1 id="h">Сегодня</h1></div><button class="gear" data-act="settings" aria-label="Настройки"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg><i id="gdot" hidden></i></button></header>
+<main id="main"></main>
+<nav class="dock"><button data-act="tab" data-v="today" id="t1">Сегодня<b id="cnt" hidden></b></button><button class="plus" data-act="new" aria-label="Новое дело"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button data-act="tab" data-v="all" id="t2">Все дела</button></nav>
+<div id="sheet" role="dialog" aria-modal="true" hidden></div>
+<div id="toast" role="status" hidden></div>
+<script>
+/* «Пора»: вся логика сроков. Без экрана и без сети, поэтому один и тот же код
+   работает и в программе, и в фоне, когда пришёл сигнал. Даты везде строками ГГГГ-ММ-ДД. */
+var Pora = (function () {
+  'use strict';
+  var DAY = 864e5;
+  var MON = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+  var WD = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'];
+  var WDA = ['воскресенье', 'понедельник', 'вторник', 'среду', 'четверг', 'пятницу', 'субботу'];
+
+  // ---------- даты ----------
+  function p2(n) { return (n < 10 ? '0' : '') + n; }
+  function iso(y, m, d) { return y + '-' + p2(m) + '-' + p2(d); }
+  function parts(s) { var a = s.split('-'); return { y: +a[0], m: +a[1], d: +a[2] }; }
+  function num(s) { var a = parts(s); return Math.round(Date.UTC(a.y, a.m - 1, a.d) / DAY); }
+  function fromNum(n) { var t = new Date(n * DAY); return iso(t.getUTCFullYear(), t.getUTCMonth() + 1, t.getUTCDate()); }
+  function today(now) { var t = now ? new Date(now) : new Date(); return iso(t.getFullYear(), t.getMonth() + 1, t.getDate()); }
+  function diff(a, b) { return num(a) - num(b); }                       // a минус b, в днях
+  function wday(s) { return (num(s) + 4) % 7; }                         // 0 = воскресенье
+  function dim(y, m) { return new Date(Date.UTC(y, m, 0)).getUTCDate(); }
+  // Сдвиг на n единиц. Для месяцев помним исходное число: 31 января, 28 февраля, 31 марта.
+  function add(s, n, unit, day) {
+    if (unit === 'd') return fromNum(num(s) + n);
+    if (unit === 'w') return fromNum(num(s) + n * 7);
+    var a = parts(s), k = a.y * 12 + a.m - 1 + n * (unit === 'y' ? 12 : 1), y = Math.floor(k / 12), m = k % 12 + 1;
+    return iso(y, m, Math.min(day || a.d, dim(y, m)));
+  }
+  function at(s, time) { var a = parts(s), t = time.split(':'); return new Date(a.y, a.m - 1, a.d, +t[0], +t[1]).getTime(); }
+  function isDate(s) { return typeof s === 'string' && /^\d{4}-\d\d-\d\d$/.test(s) && fromNum(num(s)) === s; }
+  function isTime(s) { return typeof s === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(s); }
+
+  // ---------- слова ----------
+  function plural(n, a, b, c) { var x = Math.abs(n) % 100, y = x % 10; return x > 10 && x < 20 ? c : y === 1 ? a : y > 1 && y < 5 ? b : c; }
+  function days(n) { return n + ' ' + plural(n, 'день', 'дня', 'дней'); }
+  function dateText(s, t) {
+    var a = parts(s), r = a.d + ' ' + MON[a.m - 1];
+    return t && Math.abs(diff(s, t)) > 300 ? r + ' ' + a.y : r;   // год пишем, только если без него непонятно
+  }
+  function when(s, t) {                                                  // «завтра», «в четверг», «12 января»
+    var n = diff(s, t);
+    if (n === 0) return 'сегодня'; if (n === 1) return 'завтра'; if (n === -1) return 'вчера';
+    if (n > 1 && n < 7) return (wday(s) === 2 ? 'во ' : 'в ') + WDA[wday(s)];
+    return dateText(s, t);
+  }
+  function everyText(n, u) {
+    if (u === 'd') return n === 1 ? 'каждый день' : 'каждые ' + days(n);
+    if (u === 'w') return n === 1 ? 'раз в неделю' : 'раз в ' + n + ' ' + plural(n, 'неделю', 'недели', 'недель');
+    if (u === 'm') return n === 1 ? 'раз в месяц' : n === 3 ? 'раз в квартал' : n === 6 ? 'раз в полгода' : 'раз в ' + n + ' ' + plural(n, 'месяц', 'месяца', 'месяцев');
+    return n === 1 ? 'раз в год' : 'раз в ' + n + ' ' + plural(n, 'год', 'года', 'лет');
+  }
+
+  // ---------- сроки ----------
+  function eff(t) { return t.snooze || t.due || null; }
+  function last(t) { return t.log && t.log.length ? t.log[t.log.length - 1] : null; }
+  function open(t) { return !t.paused && !(t.kind !== 'repeat' && t.done); }
+  function planDay(t) { return parts(t.anchor || t.due).d; }
+
+  /* Следующий срок.
+     mode 'done': считаем от дня, когда сделали (бельё, фильтры).
+     mode 'plan': держим календарь (отчёты, зарплата). Частые пропущенные разы не копим.
+     Редкие (раз в месяц и реже) не пропускаем молча: каждый показываем отдельно. */
+  function next(t, doneOn) {
+    if (t.mode !== 'plan') return add(doneOn, t.every, t.unit);
+    var from = t.anchor || t.due, day = planDay(t), rare = t.unit === 'm' || t.unit === 'y', k = 1, d;
+    for (d = from; k < 5000; k++) {
+      d = add(from, k * t.every, t.unit, day);
+      if (diff(d, t.due) > 0 && (rare || diff(d, doneOn) > 0)) return d;
+    }
+    return d;
+  }
+  function state(t, now) {
+    var s = { shown: false, days: null, kind: 'none' }, e = eff(t);
+    if (!open(t) || !e) { s.kind = t.paused ? 'paused' : t.done ? 'done' : 'free'; return s; }
+    s.days = diff(e, now); s.date = e;
+    s.kind = s.days < 0 ? 'over' : s.days === 0 ? 'today' : t.lead && !t.seen && s.days <= t.lead ? 'lead' : 'later';
+    s.shown = s.kind !== 'later';
+    return s;
+  }
+  // Сколько уже прошло от прошлого раза до срока: 0 только что сделали, 1 пора.
+  function progress(t, now) {
+    var e = eff(t); if (!e || !open(t)) return 0;
+    if (diff(e, now) <= 0) return 1;
+    var a = last(t) || (t.kind === 'repeat' ? add(t.due, -t.every, t.unit) : t.created) || now;
+    var len = diff(e, a); if (len <= 0) return 0;
+    return Math.max(0, Math.min(1, diff(now, a) / len));
+  }
+  function complete(t, on) {
+    var c = copy(t); c.log = (t.log || []).concat(on).slice(-60); c.snooze = null; c.seen = false; c.booked = false;
+    if (t.kind === 'repeat') c.due = next(t, on); else c.done = on;
+    return c;
+  }
+  function skip(t, on) {
+    var c = copy(t); c.snooze = null; c.seen = false; c.booked = false;
+    c.due = t.mode === 'plan' ? next(t, diff(on, t.due) > 0 ? on : t.due) : add(diff(on, t.due) > 0 ? on : t.due, t.every, t.unit);
+    return c;
+  }
+  function snooze(t, date) { var c = copy(t); c.snooze = date; c.seen = true; return c; }   // перенёс сам, значит, помнит
+  function book(t, date, time) { var c = copy(t); c.snooze = date; c.seen = true; c.booked = true; if (time) c.bookTime = time; else delete c.bookTime; return c; }
+  function timeOf(t) { return t.booked && t.bookTime ? t.bookTime : t.time || null; }
+  function copy(t) { return JSON.parse(JSON.stringify(t)); }
+
+  // ---------- что показывать ----------
+  function order(a, b) {
+    var x = eff(a), y = eff(b);
+    return (x < y ? -1 : x > y ? 1 : 0) || ((timeOf(a) || '99') < (timeOf(b) || '99') ? -1 : (timeOf(a) || '99') > (timeOf(b) || '99') ? 1 : 0) || a.title.localeCompare(b.title);
+  }
+  function board(tasks, now) {
+    var r = { due: [], lead: [], soon: [], free: [], done: [] };
+    tasks.forEach(function (t) {
+      var s = state(t, now);
+      if (s.kind === 'over' || s.kind === 'today') r.due.push(t);
+      else if (s.kind === 'lead') r.lead.push(t);
+      else if (s.kind === 'later' && s.days <= 7) r.soon.push(t);
+      else if (s.kind === 'free') r.free.push(t);
+      if (last(t) === now) r.done.push(t);
+    });
+    r.due.sort(order); r.lead.sort(order); r.soon.sort(order);
+    return r;
+  }
+
+  // ---------- уведомления ----------
+  function list(a) { return a.length <= 3 ? a.join(', ') : a.slice(0, 2).join(', ') + ' и ещё ' + (a.length - 2); }
+  /* Текст уведомления. Составляется на телефоне в ту секунду, когда пришёл сигнал. */
+  function digest(tasks, nowMs) {
+    var d = today(nowMs), b = board(tasks, d);
+    var timed = b.due.filter(function (t) { var h = timeOf(t); if (!h || eff(t) !== d) return false; var g = nowMs - at(d, h); return g >= -6e4 && g < 45 * 6e4; });
+    if (timed.length) return { title: list(timed.map(name)), body: 'Сейчас, в ' + timeOf(timed[0]), count: b.due.length, tag: 'pora-time' };
+    var n = b.due.length, body = [], title;
+    if (n === 1) {
+      var g = diff(d, eff(b.due[0]));
+      title = b.due[0].title;
+      body.push(g > 0 ? 'Срок был ' + when(eff(b.due[0]), d) : 'Сегодня' + (timeOf(b.due[0]) ? ' в ' + timeOf(b.due[0]) : ''));
+    } else if (n > 1) { title = 'На сегодня ' + n + ' ' + plural(n, 'дело', 'дела', 'дел'); body.push(list(b.due.map(name))); }
+    if (b.lead.length) {
+      var l = b.lead[0], lt = (l.book ? 'Пора записаться: ' : 'Скоро: ') + l.title + ', ' + when(eff(l), d);
+      if (!n) { title = lt; body.push(b.lead.length > 1 ? 'И ещё заранее: ' + list(b.lead.slice(1).map(name)) : 'Осталось ' + days(diff(eff(l), d))); }
+      else body.push(lt);
+    }
+    if (!title) {
+      title = 'На сегодня всё сделано';
+      var s = tasks.filter(function (t) { return state(t, d).kind === 'later'; }).sort(order)[0];
+      body.push(s ? 'Следующее: ' + s.title + ', ' + when(eff(s), d) : 'Ничего не ждёт');
+    }
+    return { title: title, body: body.join('\n'), count: n, tag: 'pora-day' };
+  }
+  function name(t) { return t.title; }
+
+  /* Когда разбудить телефон, если программу больше не откроют. Наружу уходят только эти минуты. */
+  function wakes(tasks, set, nowMs, horizon) {
+    var d0 = today(nowMs), out = {}, H = horizon || 60, i;
+    var on = tasks.filter(function (t) { return open(t) && eff(t); });
+    if (!on.length) return [];
+    for (i = 0; i <= H; i++) {
+      var d = fromNum(num(d0) + i), any = false, due = false;
+      on.forEach(function (t) {
+        var n = diff(eff(t), d);
+        if (n <= 0) any = due = true;
+        if (t.lead && !t.seen && n > 0 && n <= t.lead && (t.lead - n) % 7 === 0) any = true;
+        if (n === 0 && timeOf(t)) out[at(d, timeOf(t))] = 1;
+      });
+      if (any) out[at(d, set.time)] = 1;
+      if (due && set.eve) out[at(d, set.eveTime)] = 1;
+    }
+    return Object.keys(out).map(Number).filter(function (x) { return x > nowMs + 3e4; }).sort(function (a, b) { return a - b; }).slice(0, 100);
+  }
+
+  // ---------- понять фразу ----------
+  var NUM = { 'один': 1, 'одну': 1, 'одного': 1, 'два': 2, 'две': 2, 'двух': 2, 'три': 3, 'трёх': 3, 'трех': 3, 'четыре': 4, 'четырёх': 4, 'четырех': 4, 'пять': 5, 'пяти': 5, 'шесть': 6, 'шести': 6, 'семь': 7, 'семи': 7, 'восемь': 8, 'девять': 9, 'десять': 10, 'десяти': 10, 'двенадцать': 12, 'четырнадцать': 14, 'пятнадцать': 15, 'двадцать': 20, 'тридцать': 30 };
+  var N = '(\\d{1,3}|' + Object.keys(NUM).join('|') + ')';
+  var U = '(дн(?:я|ей|ь)|день|сут(?:ки|ок)|недел(?:ю|и|ь|я)|месяц(?:а|ев)?|квартал(?:а|ов)?|год(?:а)?|лет)';
+  var WDR = '(понедельник|вторник|сред[ау]|четверг|пятниц[ау]|суббот[ау]|воскресенье)';
+  var WDP = '(понедельникам|вторникам|средам|четвергам|пятницам|субботам|воскресеньям)';
+  var MR = '(январ[яь]|феврал[яь]|марта?|апрел[яь]|ма[яй]|июн[яь]|июл[яь]|августа?|сентябр[яь]|октябр[яь]|ноябр[яь]|декабр[яь])';
+  var L = '(^|[^а-яёa-z0-9])', R = '(?=$|[^а-яёa-z0-9])';
+  function toN(s) { s = s.toLowerCase(); return NUM[s] || parseInt(s, 10); }
+  function unit(w) { w = w.toLowerCase(); return /^(дн|день|сут)/.test(w) ? ['d', 1] : /^нед/.test(w) ? ['w', 1] : /^мес/.test(w) ? ['m', 1] : /^кв/.test(w) ? ['m', 3] : ['y', 1]; }
+  function wdn(w) { return ['вос', 'пон', 'вто', 'сре', 'чет', 'пят', 'суб'].indexOf(w.toLowerCase().slice(0, 3)); }
+  function mon(w) { return ['янв', 'фев', 'мар', 'апр', 'ма', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'].findIndex(function (x) { return w.toLowerCase().indexOf(x) === 0; }) + 1; }
+  function nextWd(t, n) { var k = (n - wday(t) + 7) % 7; return fromNum(num(t) + k); }
+  function monthDay(t, d) { var a = parts(t), r = iso(a.y, a.m, Math.min(d, dim(a.y, a.m))); return diff(r, t) < 0 ? add(iso(a.y, a.m, 1), 1, 'm', d) : r; }
+  var AREA = [
+    ['work', /(отч[её]т|налог|деклар|акт(ы|ов|а)?(?![а-яё])|сч[её]т(а|ов)?(-|\s|$)|зарплат|договор|решени|протокол|клиент|начальник|совещан|выписк|накладн|работ(а|е|у|ы)?(?![а-яё])|квартальн|письмо|реестр)/i],
+    ['health', /(врач|стоматолог|дантист|дентист|зуб|таблет|лекарств|витамин|анализ|приви|линз|поликлиник|массаж|тренировк|осмотр|рецепт)/i],
+    ['home', /(бель|пылесос|фильтр|цвет|полить|убра|уборк|помыть|вымыть|мусор|стир|постир|посуд|окн|холодильник|кварти|дом(а|у)?(?![а-яё])|лоток|корм|сч[её]тчик|плит|ванн|полотен|купить|тряпк)/i]
+  ];
+  function guessArea(s) { for (var i = 0; i < AREA.length; i++) if (AREA[i][1].test(s)) return AREA[i][0]; return null; }
+
+  /* «Менять бельё каждые 2 недели», «стоматолог раз в полгода, предупредить за 2 недели»,
+     «сдать отчёт 25 января в 15:00». Возвращает то, что понял; чего не понял, оставляет в названии. */
+  function parse(text, now) {
+    var s = ' ' + String(text || '').replace(/\s+/g, ' ').trim() + ' ', r = { kind: null };
+    function take(re, fn) {
+      var m = new RegExp(L + re + R, 'i').exec(s); if (!m) return false;
+      if (fn(m) === false) return false;
+      s = s.slice(0, m.index) + m[1] + ' ' + s.slice(m.index + m[0].length); return true;
+    }
+    function rep(n, u, plan) { if (!(n > 0 && n < 400)) return false; r.kind = 'repeat'; r.every = n; r.unit = u; if (plan) r.mode = 'plan'; }
+    // предупредить заранее
+    var W = '(?:и\\s+)?(?:(?:предупред\\S*|напомн\\S*|предупрежд\\S*|сказать)\\s+(?:мне\\s+|меня\\s+)?(?:об этом\\s+)?(?:заранее\\s+)?|заранее\\s+)за\\s+';
+    take(W + N + '\\s+' + U, function (m) { var u = unit(m[3]); r.lead = toN(m[2]) * (u[0] === 'd' ? 1 : u[0] === 'w' ? 7 : u[0] === 'm' ? 30 * u[1] : 365); }) ||
+      take(W + '(день|сутки|неделю|месяц)', function (m) { r.lead = { 'д': 1, 'с': 1, 'н': 7, 'м': 30 }[m[2][0].toLowerCase()]; });
+    if (r.lead > 90) r.lead = 90;
+    // повторы
+    var K = 'кажд(?:ый|ую|ое|ые|ого)\\s+', ok =
+      take('(?:раз\\s+в|кажд(?:ые|ый|ую)|один\\s+раз\\s+в)\\s+(полгода|пол\\s+года|полугоди[ея])', function () { rep(6, 'm'); }) ||
+      take('(' + N + '|дважды|трижды)\\s*раза?\\s+в\\s+(день|неделю|месяц|квартал|год)', function (m) {
+        var n = toN(m[2]) || 1, w = m[4].toLowerCase(); if (n === 1) { var u = unit(w); return rep(u[1], u[0]); }
+        if (w === 'день') return false;                                  // несколько раз в день здесь не умеем
+        if (w === 'год' && 12 % n === 0) return rep(12 / n, 'm'); if (w === 'квартал' && n === 3) return rep(1, 'm');
+        return rep(Math.max(1, Math.round({ 'неделю': 7, 'месяц': 30, 'квартал': 91, 'год': 365 }[w] / n)), 'd');
+      }) ||
+      take('(?:раз\\s+в|кажд(?:ые|ый|ую|ое))\\s+' + N + '\\s+' + U, function (m) { var u = unit(m[3]); return rep(toN(m[2]) * u[1], u[0]); }) ||
+      take('(?:' + K + '|по\\s+)' + '(?:' + WDR + '|' + WDP + ')', function (m) { var d = wdn(m[2] || m[3]); r.due = nextWd(now, d); return rep(1, 'w', true); }) ||
+      take(K + '(\\d{1,2})(?:-?го|-?е)?\\s+числ[оа](?:\\s+месяца)?', function (m) { var d = +m[2]; if (d < 1 || d > 31) return false; r.due = monthDay(now, d); r.day = d; return rep(1, 'm', true); }) ||
+      take('(\\d{1,2})(?:-?го)?\\s+числа\\s+каждого\\s+месяца', function (m) { var d = +m[2]; if (d < 1 || d > 31) return false; r.due = monthDay(now, d); r.day = d; return rep(1, 'm', true); }) ||
+      take('через\\s+день', function () { return rep(2, 'd'); }) ||
+      take('(?:' + K + '|раз\\s+в\\s+)' + '(день|сутки|неделю|месяц|квартал|год)', function (m) { var u = unit(m[2]); return rep(u[1], u[0]); }) ||
+      take('(ежедневно|еженедельно|ежемесячно|ежеквартально|ежегодно)', function (m) { var u = { 'ежедн': [1, 'd'], 'ежене': [1, 'w'], 'ежеме': [1, 'm'], 'ежекв': [3, 'm'], 'ежего': [1, 'y'] }[m[2].toLowerCase().slice(0, 5)]; return rep(u[0], u[1]); });
+    // время
+    function tm(h, mi, half) { h = +h; mi = +(mi || 0); half = (half || '').toLowerCase(); if (/^(вечера|дня)/.test(half) && h < 12) h += 12; if (/^ночи/.test(half) && h === 12) h = 0; if (h > 23 || mi > 59) return false; r.time = p2(h) + ':' + p2(mi); }
+    take('в\\s+(\\d{1,2})[:.](\\d\\d)(?!\\.\\d)(?:\\s+(утра|вечера|дня|ночи))?', function (m) { return tm(m[2], m[3], m[4]); }) ||
+      take('в\\s+(\\d{1,2})(?:\\s+час(?:а|ов)?)?\\s+(утра|вечера|дня|ночи)', function (m) { return tm(m[2], 0, m[3]); }) ||
+      take('в\\s+(\\d{1,2})\\s+час(?:а|ов)?', function (m) { return tm(m[2], 0); });
+    // дата
+    var P = '(?:(?:до|к|на|с|со|от|в)\\s+)?', got =
+      take(P + '(\\d{1,2})(?:-?го|-?е)?\\s+' + MR + '(?:\\s+(20\\d\\d)(?:\\s*(?:года|г))?)?', function (m) {
+        var d = +m[2], k = mon(m[3]), a = parts(now), y = m[4] ? +m[4] : a.y; if (d < 1 || d > dim(y, k)) return false;
+        r.due = iso(y, k, d); if (!m[4] && diff(r.due, now) < 0) r.due = add(r.due, 1, 'y');
+      }) ||
+      take(P + '(\\d{1,2})\\.(\\d{1,2})(?:\\.(20\\d\\d|\\d\\d))?', function (m) {
+        var a = parts(now), y = m[4] ? (m[4].length === 2 ? 2000 + +m[4] : +m[4]) : a.y, k = +m[3], d = +m[2]; if (k < 1 || k > 12 || d < 1 || d > dim(y, k)) return false;
+        r.due = iso(y, k, d); if (!m[4] && diff(r.due, now) < 0) r.due = add(r.due, 1, 'y');
+      }) ||
+      take('(послезавтра|завтра|сегодня)', function (m) { r.due = fromNum(num(now) + { 'пос': 2, 'зав': 1, 'сег': 0 }[m[2].toLowerCase().slice(0, 3)]); }) ||
+      take('через\\s+' + N + '\\s+' + U, function (m) { var u = unit(m[3]); r.due = add(now, toN(m[2]) * u[1], u[0]); }) ||
+      take('через\\s+(полгода|неделю|месяц|год)', function (m) { var w = m[2].toLowerCase(); r.due = w === 'полгода' ? add(now, 6, 'm') : add(now, 1, unit(w)[0]); }) ||
+      (r.due ? false : take('(?:в|во|до|к|на|с)\\s+(?:(?:этот|эту|следующ(?:ий|ую|ее))\\s+)?' + WDR, function (m) { var d = nextWd(now, wdn(m[2])); r.due = d === now ? add(d, 1, 'w') : d; })) ||
+      (r.due ? false : take(P + '(\\d{1,2})(?:-?го)?\\s+числа?', function (m) { var d = +m[2]; if (d < 1 || d > 31) return false; r.due = monthDay(now, d); }));
+    if (ok && got && !r.mode && (r.unit === 'm' || r.unit === 'y')) r.mode = 'plan';
+    if (!ok) { r.kind = r.due || r.time ? 'once' : null; if (!r.due && r.time) r.due = now; }
+    // название
+    s = s.replace(/\s+([,.;:!?])/g, '$1').replace(/[\s,;.:]+$/, '').replace(/^[\s,;.:]+/, '')
+      .replace(/^(?:(?:мне|меня)\s+)?(?:напомни(?:ть|те)?(?:\s+мне)?|нужно(?:\s+будет)?|надо(?:\s+будет)?|не\s+забыть)\s+(?:мне\s+)?(?:(?:о|об|про)\s+)?(?=\S)/i, '')
+      .replace(/(?:\s|,)+(?:и|на|в|до|к|с)$/i, '').replace(/\s*,\s*,+\s*/g, ', ').replace(/\s+/g, ' ').trim();
+    r.title = s ? s[0].toUpperCase() + s.slice(1) : '';
+    r.area = guessArea(text || '');
+    r.book = !!(r.lead && /(врач|стоматолог|дантист|дентист|запис|мастер|парикмахер|техосмотр|осмотр|при[её]м)/i.test(text));
+    if (r.kind === 'repeat' && !r.mode) r.mode = r.area === 'work' ? 'plan' : 'done';
+    return r;
+  }
+
+  // ---------- новое дело и проверка чужих данных ----------
+  function make(o, now) {
+    var t = { id: o.id || Math.random().toString(36).slice(2, 10) + Date.now().toString(36), title: String(o.title || '').trim().slice(0, 200), note: String(o.note || '').slice(0, 4000), area: o.area || 'other', kind: o.kind || 'free', created: isDate(o.created) ? o.created : now, log: (o.log || []).filter(isDate).slice(-60) };
+    if (['home', 'health', 'work', 'other'].indexOf(t.area) < 0) t.area = 'other';
+    if (['repeat', 'once', 'free'].indexOf(t.kind) < 0) t.kind = 'free';
+    if (t.kind === 'repeat') {
+      t.every = Math.max(1, Math.min(400, Math.round(+o.every) || 1)); t.unit = ['d', 'w', 'm', 'y'].indexOf(o.unit) < 0 ? 'd' : o.unit; t.mode = o.mode === 'plan' ? 'plan' : 'done';
+      t.due = isDate(o.due) ? o.due : now; t.anchor = isDate(o.anchor) ? o.anchor : t.due; t.paused = !!o.paused;
+    } else if (t.kind === 'once') t.due = isDate(o.due) ? o.due : now;
+    if (t.kind !== 'repeat' && isDate(o.done)) t.done = o.done;
+    if (t.kind !== 'free') {
+      if (isTime(o.time)) t.time = o.time;
+      t.lead = Math.max(0, Math.min(90, Math.round(+o.lead) || 0)); t.book = !!(o.book && t.lead); t.seen = !!o.seen; t.booked = !!o.booked;
+      t.snooze = isDate(o.snooze) ? o.snooze : null; if (t.booked && isTime(o.bookTime)) t.bookTime = o.bookTime;
+    }
+    return t;
+  }
+
+  return { add: add, diff: diff, today: today, at: at, wday: wday, WD: WD, MON: MON, parts: parts, isDate: isDate, isTime: isTime, plural: plural, days: days, dateText: dateText, when: when, everyText: everyText, eff: eff, last: last, open: open, next: next, state: state, progress: progress, complete: complete, skip: skip, snooze: snooze, book: book, timeOf: timeOf, board: board, digest: digest, wakes: wakes, parse: parse, make: make, copy: copy, order: order };
+})();
+
+/* «Пора»: сигнал для уведомлений. Всё подписывается на телефоне, ключ телефон не покидает.
+   Наружу уходят адрес телефона у Apple, минуты сигналов и готовые подписи. Текстов дел здесь нет. */
+var PoraPush = (function () {
+  'use strict';
+  var C = (typeof crypto !== 'undefined' ? crypto : null), S = C && C.subtle, enc = new TextEncoder();
+  function b64(buf) { var a = new Uint8Array(buf), s = ''; for (var i = 0; i < a.length; i++) s += String.fromCharCode(a[i]); return btoa(s); }
+  function b64u(buf) { return b64(buf).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function un(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; var b = atob(s), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
+  function cat() { var n = 0, i, o = 0, r; for (i = 0; i < arguments.length; i++) n += arguments[i].length; r = new Uint8Array(n); for (i = 0; i < arguments.length; i++) { r.set(arguments[i], o); o += arguments[i].length; } return r; }
+
+  async function newKey() {
+    var k = await S.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
+    return { pub: b64u(await S.exportKey('raw', k.publicKey)), jwk: await S.exportKey('jwk', k.privateKey) };
+  }
+  // Подпись (VAPID, RFC 8292). Apple принимает срок не дальше суток от отправки.
+  async function signer(key, endpoint, contact) {
+    var pk = await S.importKey('jwk', key.jwk, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
+    var head = b64u(enc.encode('{"typ":"JWT","alg":"ES256"}')), aud = new URL(endpoint).origin;
+    return async function (expMs) {
+      var b = head + '.' + b64u(enc.encode(JSON.stringify({ aud: aud, exp: Math.floor(expMs / 1000), sub: contact })));
+      return b + '.' + b64u(await S.sign({ name: 'ECDSA', hash: 'SHA-256' }, pk, enc.encode(b)));
+    };
+  }
+  async function hkdf(salt, ikm, info, len) {
+    var k = await S.importKey('raw', ikm, 'HKDF', false, ['deriveBits']);
+    return new Uint8Array(await S.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt: salt, info: info }, k, len * 8));
+  }
+  // Запасной текст, зашифрованный для этого телефона (RFC 8291). Прочитать его может только он.
+  async function seal(sub, text) {
+    var ua = un(sub.keys.p256dh), auth = un(sub.keys.auth), salt = C.getRandomValues(new Uint8Array(16));
+    var e = await S.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits']), as = new Uint8Array(await S.exportKey('raw', e.publicKey));
+    var uk = await S.importKey('raw', ua, { name: 'ECDH', namedCurve: 'P-256' }, false, []);
+    var ss = new Uint8Array(await S.deriveBits({ name: 'ECDH', public: uk }, e.privateKey, 256));
+    var ikm = await hkdf(auth, ss, cat(enc.encode('WebPush: info\0'), ua, as), 32);
+    var cek = await hkdf(salt, ikm, enc.encode('Content-Encoding: aes128gcm\0'), 16), nonce = await hkdf(salt, ikm, enc.encode('Content-Encoding: nonce\0'), 12);
+    var ak = await S.importKey('raw', cek, 'AES-GCM', false, ['encrypt']);
+    var ct = new Uint8Array(await S.encrypt({ name: 'AES-GCM', iv: nonce }, ak, cat(enc.encode(text), new Uint8Array([2]))));
+    return b64(cat(salt, new Uint8Array([0, 0, 16, 0, as.length]), as, ct));
+  }
+  // Если программа на телефоне почему-то не ответит, айфон сам покажет эту общую фразу.
+  function fallback(url) {
+    return JSON.stringify({ web_push: 8030, mutable: true, notification: { title: 'Пора', body: 'Есть дела на сегодня', navigate: url, lang: 'ru', tag: 'pora-day' } });
+  }
+  async function plan(o) {                                               // {key, sub, wakes, url}
+    var sign = await signer(o.key, o.sub.endpoint, new URL(o.url).origin), w = [];
+    for (var i = 0; i < o.wakes.length; i++) w.push([o.wakes[i], await sign(o.wakes[i] + 12 * 36e5)]);
+    return { op: 'plan', ep: o.sub.endpoint, k: o.key.pub, body: await seal(o.sub, fallback(o.url)), wakes: w };
+  }
+  async function test(o) {
+    var sign = await signer(o.key, o.sub.endpoint, new URL(o.url).origin);
+    return { op: 'test', ep: o.sub.endpoint, k: o.key.pub, body: await seal(o.sub, fallback(o.url)), jwt: await sign(Date.now() + 36e5) };
+  }
+  return { newKey: newKey, signer: signer, seal: seal, fallback: fallback, plan: plan, test: test, un: un, b64u: b64u };
+})();
+
+/* «Пора»: экран. Дела лежат в localStorage этого телефона, копия для уведомлений в Cache Storage. */
+(function () {
+  'use strict';
+  var KEY = 'pora-state', KKEY = 'pora-key', SKEY = 'pora-sync', DATA = 'pora-data', VER = '0.1';
+  var AREAS = [['home', 'Дом'], ['health', 'Здоровье'], ['work', 'Работа'], ['other', 'Другое']];
+  var $ = function (s) { return document.querySelector(s); }, main = $('#main'), sheet = $('#sheet'), toastEl = $('#toast');
+  var IDEAS = ['Сменить постельное бельё раз в 2 недели', 'Почистить пылесос раз в неделю', 'Полить цветы каждые 3 дня', 'Сменить зубную щётку раз в квартал', 'Осмотр у стоматолога раз в полгода, предупредить за 2 недели', 'Передать показания счётчиков каждое 20 число', 'Сдать отчёт раз в квартал, предупредить за неделю'];
+  var st = load(), tab = 'today', filt = 'all', f = null, undo = null, shownDay = null, reg = null, installEvt = null;
+
+  // ---------- хранение ----------
+  function fresh() { return { v: 1, tasks: [], set: { time: '10:00', eve: false, eveTime: '20:00', url: '', push: false, copyAt: null } }; }
+  function clean(o) {
+    var s = fresh(), n = Pora.today();
+    if (!o || !Array.isArray(o.tasks)) throw new Error('не та копия');
+    s.tasks = o.tasks.filter(function (t) { return t && t.title; }).map(function (t) { var r = Pora.make(t, n); if (t.prev) r.prev = t.prev; return r; });
+    var q = o.set || {};
+    if (Pora.isTime(q.time)) s.set.time = q.time; if (Pora.isTime(q.eveTime)) s.set.eveTime = q.eveTime; s.set.eve = !!q.eve;
+    if (goodUrl(q.url)) s.set.url = q.url; s.set.push = !!q.push; if (Pora.isDate(q.copyAt)) s.set.copyAt = q.copyAt;
+    return s;
+  }
+  function load() { try { var r = localStorage.getItem(KEY); return r ? clean(JSON.parse(r)) : fresh(); } catch (e) { return fresh(); } }
+  function save() {
+    var s = JSON.stringify(st), ok = true;
+    try { localStorage.setItem(KEY, s); } catch (e) { ok = false; say('Не получилось сохранить: в телефоне нет места'); }
+    mirror(s); badge(); syncSoon(); return ok;
+  }
+  // Копия для уведомлений: в фоне айфон не даёт читать localStorage.
+  function mirror(s) { if (window.caches) caches.open(DATA).then(function (c) { return c.put('state', new Response(s)); }).catch(function () {}); }
+  async function rescue() {                                              // основное хранилище пусто, а копия цела
+    if (st.tasks.length || !window.caches) return;
+    try { if (localStorage.getItem(KEY)) return; var r = await (await caches.open(DATA)).match('state'); if (r) { st = clean(await r.json()); save(); render(); } } catch (e) {}
+  }
+
+  // ---------- мелочи ----------
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function cap(s) { return s ? s[0].toUpperCase() + s.slice(1) : s; }
+  function byId(id) { return st.tasks.find(function (t) { return t.id === id; }); }
+  function put(t) { var i = st.tasks.findIndex(function (x) { return x.id === t.id; }); if (i < 0) st.tasks.push(t); else st.tasks[i] = t; }
+  function areaName(a) { return AREAS.find(function (x) { return x[0] === a; })[1]; }
+  function goodUrl(u) { return typeof u === 'string' && /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u); }
+  function standalone() { return navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches); }
+  function iphone() { return /iPhone|iPad|iPod/.test(navigator.userAgent); }
+  function say(text, undoFn) {
+    clearTimeout(say.t); undo = undoFn || null;
+    toastEl.innerHTML = '<span>' + esc(text) + '</span>' + (undo ? '<button data-act="undo">Вернуть</button>' : ''); toastEl.hidden = false;
+    say.t = setTimeout(function () { toastEl.hidden = true; undo = null; }, undo ? 7000 : 4000);
+  }
+  function badge() { var n = Pora.board(st.tasks, Pora.today()).due.length; try { if (navigator.setAppBadge) (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(function () {}); } catch (e) {} }
+
+  // ---------- список ----------
+  function ring(t, now, done) {
+    var p = done ? 1 : t.kind === 'free' ? 0 : Pora.progress(t, now), L = 75.4;
+    return '<button class="ring" data-act="' + (done ? 'undone' : 'done') + '" data-id="' + esc(t.id) + '" aria-label="' + (done ? 'Вернуть: ' : 'Сделано: ') + esc(t.title) + '"><svg viewBox="0 0 30 30" aria-hidden="true"><circle class="bg" cx="15" cy="15" r="12"/><circle class="fg" cx="15" cy="15" r="12" stroke-dasharray="' + (p * L).toFixed(1) + ' 100"' + (p ? '' : ' stroke="none"') + '/><path class="ck" d="M9.8 15.4l3.6 3.6 6.8-7.4"/></svg></button>';
+  }
+  function rhythm(t) { return t.kind === 'repeat' ? cap(Pora.everyText(t.every, t.unit)) : t.kind === 'once' ? 'Один раз' : 'Без срока'; }
+  function right(t, now) {
+    var s = Pora.state(t, now), h = Pora.timeOf(t);
+    if (s.kind === 'over') return '<span class="r ov">ждёт ' + Pora.days(-s.days) + '</span>';
+    if (s.kind === 'today') return h ? '<span class="r tm">' + h + '</span>' : '';
+    if (s.days > 0) return '<span class="r">' + esc(Pora.when(s.date, now)) + (h ? '<br>' + h : '') + '</span>';
+    return '';
+  }
+  function row(t, now, done) {
+    var l = Pora.last(t), sub = rhythm(t) + (!done && t.kind === 'repeat' && l ? ', прошлый раз ' + Pora.when(l, now) : '');
+    if (t.booked) sub = 'Вы записаны'; if (t.paused) sub = 'На паузе';
+    return '<li class="row ' + t.area + (done ? ' ok' : '') + '">' + ring(t, now, done) + '<button class="body" data-act="open" data-id="' + esc(t.id) + '"><span class="txt"><b>' + esc(t.title) + '</b><span>' + esc(sub) + '</span>' + (t.note && !done ? '<span class="nt">' + esc(t.note) + '</span>' : '') + '</span>' + (done || t.paused ? '' : right(t, now)) + '</button></li>';
+  }
+  function group(title, a, now, done) { return a.length ? '<h2>' + title + '</h2><ul class="card">' + a.map(function (t) { return row(t, now, done); }).join('') + '</ul>' : ''; }
+  function leads(a, now) {
+    return a.length ? '<h2>Заранее</h2><ul class="card">' + a.map(function (t) {
+      var d = Pora.state(t, now);
+      return '<li class="lead"><b>' + esc((t.book ? 'Пора записаться: ' : '') + t.title) + '</b><p>Срок ' + esc(Pora.when(d.date, now)) + ', осталось ' + Pora.days(d.days) + '</p><div class="btns">' +
+        (t.book ? '<button class="b k" data-act="book" data-id="' + esc(t.id) + '">Записался</button>' : '') + '<button class="b" data-act="seen" data-id="' + esc(t.id) + '">' + (t.book ? 'Без записи' : 'Помню') + '</button><button class="b" data-act="open" data-id="' + esc(t.id) + '">Открыть</button></div></li>';
+    }).join('') + '</ul>' : '';
+  }
+  function installTip() {
+    if (standalone() || !iphone()) return '';
+    return '<section class="tip"><b>Сначала поставьте иконку</b><p>У иконки своя память. Дела, записанные здесь, в браузере, в неё не попадут.</p><ol><li>Нажмите «Поделиться» внизу экрана.</li><li>Выберите «На экран „Домой“» и «Добавить».</li><li>Откройте «Пора» с экрана телефона.</li></ol></section>';
+  }
+  function ideas() {
+    return '<h2>Начните с готового или нажмите плюс</h2><div class="card">' + IDEAS.map(function (x, i) {
+      var p = Pora.parse(x, Pora.today()); return st.tasks.some(function (t) { return t.title === p.title; }) ? '' : '<button class="ex" data-act="idea" data-i="' + i + '"><div><b>' + esc(p.title) + '</b><span>' + esc(cap(Pora.everyText(p.every, p.unit))) + (p.lead ? ', предупредит заранее' : '') + '</span></div><i>Добавить</i></button>';
+    }).join('') + '</div>';
+  }
+  function render() {
+    var now = Pora.today(), b = Pora.board(st.tasks, now), h = '';
+    shownDay = now;
+    $('#date').textContent = Pora.WD[Pora.wday(now)] + ', ' + Pora.dateText(now);
+    $('#h').textContent = tab === 'today' ? 'Сегодня' : 'Все дела';
+    $('#t1').setAttribute('aria-current', tab === 'today' ? 'page' : 'false'); $('#t2').setAttribute('aria-current', tab === 'all' ? 'page' : 'false');
+    $('#cnt').hidden = !b.due.length; $('#cnt').textContent = b.due.length;
+    $('#gdot').hidden = !(st.set.push && lost);
+    if (tab === 'today') {
+      h = installTip();
+      if (!st.tasks.length) h += '<section class="card nil"><b>Пока пусто</b><p>Скажите или напишите одной фразой, программа сама поймёт, как часто напоминать.</p></section>' + ideas();
+      else {
+        h += b.due.length ? group('Пора сделать', b.due, now) : '';
+        if (!b.due.length) {
+          var nx = st.tasks.filter(function (t) { return Pora.open(t) && Pora.eff(t); }).sort(Pora.order)[0];
+          h += '<section class="card nil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M7.8 12.4l2.9 2.9 5.6-6.2"/></svg><b>На сегодня всё</b><p>' + (nx ? 'Следующее: ' + esc(nx.title) + ', ' + esc(Pora.when(Pora.eff(nx), now)) : 'Дел со сроком нет') + '</p></section>';
+        }
+        h += leads(b.lead, now) + group('Ближайшая неделя', b.soon, now) + group('Без срока', b.free.filter(function (t) { return Pora.last(t) !== now; }), now) + group('Сделано сегодня', b.done, now, true);
+        if (st.tasks.length < 3) h += ideas();
+        if (st.tasks.length >= 5 && (!st.set.copyAt || Pora.diff(now, st.set.copyAt) > 30)) h += '<section class="tip gap"><b>Сохраните копию дел</b><p>Дела есть только в этом телефоне. Если он потеряется, вернуть их можно будет только из копии.</p><button class="b" data-act="export">Сохранить копию</button></section>';
+      }
+    } else {
+      var a = st.tasks.filter(function (t) { return filt === 'all' || t.area === filt; });
+      h = '<div class="chips scr">' + [['all', 'Все']].concat(AREAS).map(function (x) { return '<button class="c" data-act="filt" data-v="' + x[0] + '" aria-pressed="' + (filt === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>';
+      var act = a.filter(function (t) { return Pora.open(t); });
+      h += group('Повторяются', act.filter(function (t) { return t.kind === 'repeat'; }).sort(Pora.order), now) + group('Один раз', act.filter(function (t) { return t.kind === 'once'; }).sort(Pora.order), now) +
+        group('Без срока', act.filter(function (t) { return t.kind === 'free'; }), now) + group('На паузе', a.filter(function (t) { return t.paused; }), now) +
+        group('Сделанные разовые', a.filter(function (t) { return t.kind !== 'repeat' && t.done; }).sort(function (x, y) { return x.done < y.done ? 1 : -1; }).slice(0, 30), now, true);
+      if (!a.length) h += '<section class="card nil gap"><b>Здесь пока пусто</b><p>Нажмите плюс, чтобы записать дело.</p></section>';
+      else h += '<p class="fine">Кольцо слева заполняется, пока идёт время до срока. Полное кольцо значит, что пора.</p>';
+    }
+    main.innerHTML = h;
+  }
+
+  // ---------- действия с делами ----------
+  function finish(id, on) {
+    var t = byId(id); if (!t) return;
+    var old = Pora.copy(t), n = Pora.complete(t, on); n.prev = { due: t.due || null, snooze: t.snooze || null, seen: !!t.seen, booked: !!t.booked, bookTime: t.bookTime || null }; put(n); save();
+    say(n.kind === 'repeat' ? 'Сделано. Следующий раз ' + Pora.when(n.due, Pora.today()) : 'Сделано', function () { put(old); save(); render(); });
+  }
+  function unfinish(id) {
+    var t = byId(id); if (!t) return; var n = Pora.copy(t), p = n.prev; n.log.pop(); delete n.done;
+    if (p) { if (p.due) n.due = p.due; n.snooze = p.snooze; n.seen = p.seen; n.booked = p.booked; if (p.bookTime) n.bookTime = p.bookTime; delete n.prev; } put(n); save(); render();
+  }
+  function change(id, fn, text) { var t = byId(id), old = Pora.copy(t); put(fn(t)); save(); close(); render(); say(text(byId(id)), function () { put(old); save(); render(); }); }
+
+  // ---------- листы ----------
+  function openSheet(html) { sheet.innerHTML = html; sheet.hidden = false; sheet.scrollTop = 0; document.body.classList.add('lock'); }
+  function close() { sheet.hidden = true; sheet.innerHTML = ''; f = null; document.body.classList.remove('lock'); }
+  function bar(l, title, r) { return '<div class="in bar"><button data-act="close">' + l + '</button><b>' + title + '</b>' + (r || '<span style="width:72px"></span>') + '</div>'; }
+  function chips(name, arr, val) { return '<div class="chips">' + arr.map(function (x) { return '<button class="c" data-act="set" data-k="' + name + '" data-v="' + x[0] + '" aria-pressed="' + (String(val) === String(x[0])) + '">' + x[1] + '</button>'; }).join('') + '</div>'; }
+
+  function detail(id) {
+    var t = byId(id), now = Pora.today(); if (!t) return;
+    var s = Pora.state(t, now), h = Pora.timeOf(t), i = '<button data-act="edit" data-id="' + esc(id) + '">Изменить</button>';
+    var line = s.kind === 'over' ? 'Срок был ' + Pora.when(s.date, now) + ', ждёт ' + Pora.days(-s.days) : s.days !== null ? cap(Pora.when(s.date, now)) + (h ? ' в ' + h : '') + (s.days > 6 ? ', через ' + Pora.days(s.days) : '') : t.done ? 'Сделано ' + Pora.when(t.done, now) : t.paused ? 'На паузе, не напоминает' : 'Без срока';
+    var b = function (act, text, cls, v) { return '<button class="b ' + (cls || '') + '" data-act="' + act + '" data-id="' + esc(id) + '"' + (v ? ' data-v="' + v + '"' : '') + '>' + text + '</button>'; };
+    var html = bar('Закрыть', '', i) + '<div class="in ' + t.area + '" style="--c:var(--' + t.area + ')"><section class="dt"><p class="a">' + areaName(t.area) + '</p><h3>' + esc(t.title) + '</h3><p class="s">' + esc(line) + '</p><p class="s">' + esc(rhythm(t)) + (t.kind === 'repeat' ? (t.mode === 'plan' ? ', по календарю' : ', от дня, когда сделали') : '') + (t.lead ? '. Предупредит за ' + Pora.days(t.lead) : '') + '</p>' +
+      (s.days !== null && t.kind === 'repeat' ? '<div class="bd"><i style="width:' + Math.round(Pora.progress(t, now) * 100) + '%"></i></div>' : '') + (t.note ? '<p class="n">' + esc(t.note) + '</p>' : '') + '</section>';
+    if (Pora.open(t)) {
+      html += '<div class="gap">' + b('done2', 'Сделано', 'go w', now) + '</div>';
+      if (t.kind === 'repeat') html += '<div class="btns gap">' + b('done2', 'Сделал вчера', '', Pora.add(now, -1, 'd')) + (t.book && !t.booked ? b('book', 'Записался') : '') + b('skip', 'Пропустить этот раз') + '</div>';
+      if (t.kind !== 'free') html += '<h2>Перенести</h2><div class="grid">' + b('snooze', 'На завтра', '', Pora.add(now, 1, 'd')) + b('snooze', 'На 3 дня', '', Pora.add(now, 3, 'd')) + b('snooze', 'На неделю', '', Pora.add(now, 1, 'w')) + '</div>';
+    }
+    if (t.log && t.log.length) html += '<p class="hist">Делали: ' + esc(t.log.slice(-6).reverse().map(function (d) { return Pora.when(d, now); }).join(', ')) + (t.log.length > 6 ? ' и раньше, всего ' + t.log.length : '') + '</p>';
+    html += '<div class="btns gap">' + (t.kind === 'repeat' ? b('pause', t.paused ? 'Снять с паузы' : 'Поставить на паузу') : '') + b('del', 'Удалить', 'red') + '</div></div>';
+    openSheet(html);
+  }
+
+  function form(id, text) {
+    var now = Pora.today(), t = id ? byId(id) : null;
+    f = t ? { id: id, text: t.title, note: t.note, area: t.area, kind: t.kind, every: t.every || 1, unit: t.unit || 'w', mode: t.mode || 'done', due: Pora.eff(t) || now, due0: Pora.eff(t) || now, time: t.time || '', lead: t.lead || 0, book: !!t.book, own: { all: true } }
+      : { id: null, text: text || '', note: '', area: 'other', kind: 'free', every: 1, unit: 'w', mode: 'done', due: now, time: '', lead: 0, book: false, own: {} };
+    openSheet(bar('Отмена', t ? 'Изменить' : 'Новое дело', '<button class="k" data-act="save" id="sv">Готово</button>') + '<div class="in"><textarea class="big" id="tx" rows="2" enterkeyhint="done" autocapitalize="sentences" aria-label="Что нужно сделать" placeholder="Например: полить цветы каждые 3 дня"></textarea><p class="und" id="un"></p><div id="fx"></div></div>');
+    $('#tx').value = f.text; read(); fields();
+    if (!t) $('#tx').focus();
+  }
+  // Разбираем фразу на лету. То, что человек уже выбрал руками, не трогаем.
+  function read() {
+    f.text = $('#tx').value;
+    if (f.id) { f.title = f.text.trim(); return head(); }
+    var p = Pora.parse(f.text, Pora.today()), o = f.own; f.title = p.title;
+    if (!o.kind) f.kind = p.kind || 'free';
+    if (!o.every) { f.every = p.every || 1; f.unit = p.unit || 'w'; }
+    if (!o.area) f.area = p.area || 'other';
+    if (!o.mode) f.mode = p.mode || (f.area === 'work' ? 'plan' : 'done');
+        if (!o.time) f.time = p.time || '';
+    if (!o.lead) { f.lead = p.lead || 0; f.book = !!p.book; }
+    if (!o.due) f.due = p.due || (f.kind === 'repeat' ? Pora.add(Pora.today(), f.lead, 'd') : Pora.today());   // с предупреждением: чтобы было когда предупредить
+    head();
+  }
+  function head() {
+    var now = Pora.today(), s;
+    if (!f.title) s = f.id ? 'Напишите, что нужно сделать' : 'Можно надиктовать одной фразой: что, как часто и во сколько';
+    else {
+      s = f.kind === 'repeat' ? cap(Pora.everyText(f.every, f.unit)) + ', ближайший раз ' + Pora.when(f.due, now) : f.kind === 'once' ? 'Один раз, ' + Pora.when(f.due, now) : 'Без срока, просто заметка';
+      if (f.kind !== 'free' && f.time) s += ' в ' + f.time;
+      if (f.kind !== 'free' && f.lead) s += '. Предупрежу за ' + Pora.days(f.lead);
+      s = '<b>' + esc(f.title) + '</b><br>' + esc(s);
+    }
+    $('#un').innerHTML = s; $('#sv').disabled = !f.title;
+  }
+  function fields() {
+    var now = Pora.today(), h = '<fieldset><legend>Когда</legend><div class="seg">' + [['repeat', 'Повторять'], ['once', 'Один раз'], ['free', 'Без срока']].map(function (x) { return '<button data-act="set" data-k="kind" data-v="' + x[0] + '" aria-pressed="' + (f.kind === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div></fieldset>';
+    if (f.kind === 'repeat') {
+      h += '<fieldset>' + chips('per', [['1d', 'Каждый день'], ['2d', 'Через день'], ['1w', 'Неделя'], ['2w', '2 недели'], ['1m', 'Месяц'], ['3m', 'Квартал'], ['6m', 'Полгода'], ['1y', 'Год']], f.every + f.unit) + '</fieldset><div class="card gap"><label class="ln"><span>Или каждые</span><input type="number" inputmode="numeric" min="1" max="400" id="ev" value="' + f.every + '"><select id="ut">' + [['d', 'дн.'], ['w', 'нед.'], ['m', 'мес.'], ['y', 'г.']].map(function (x) { return '<option value="' + x[0] + '"' + (f.unit === x[0] ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select></label><label class="ln"><span>Ближайший раз</span><input type="date" id="du" value="' + f.due + '"></label></div>' +
+        '<fieldset><legend>Следующий раз считать</legend><div class="card" role="radiogroup"><button class="opt" role="radio" data-act="set" data-k="mode" data-v="done" aria-checked="' + (f.mode === 'done') + '"><i></i><div><b>От дня, когда сделали</b><span>Для дома: сделали позже, и следующий раз сдвинулся</span></div></button><button class="opt" role="radio" data-act="set" data-k="mode" data-v="plan" aria-checked="' + (f.mode === 'plan') + '"><i></i><div><b>По календарю</b><span>Для отчётов: срок стоит, даже если сделали позже</span></div></button></div></fieldset>';
+    } else if (f.kind === 'once') h += '<fieldset>' + chips('due', [[now, 'Сегодня'], [Pora.add(now, 1, 'd'), 'Завтра'], [Pora.add(now, 1, 'w'), 'Через неделю']], f.due) + '</fieldset><div class="card gap"><label class="ln"><span>Дата</span><input type="date" id="du" value="' + f.due + '"></label></div>';
+    if (f.kind !== 'free') h += '<div class="card gap"><label class="ln"><span>Напомнить в<small>' + (f.time ? 'Отдельно, в это время' : 'Вместе со всеми, в ' + st.set.time) + '</small></span><input type="time" id="tm" value="' + f.time + '"></label></div>' +
+      '<fieldset><legend>Предупредить заранее</legend>' + chips('lead', [[0, 'Нет'], [1, 'За день'], [3, 'За 3 дня'], [7, 'За неделю'], [14, 'За 2 недели'], [30, 'За месяц']], f.lead) + '</fieldset>' + (f.lead ? '<div class="card gap"><div class="ln"><span>Нужно записываться<small>Напомню записаться и спрошу, на какой день</small></span><button class="sw" role="switch" aria-label="Нужно записываться" data-act="set" data-k="book" aria-checked="' + f.book + '"></button></div></div>' : '');
+    h += '<fieldset><legend>Где</legend>' + chips('area', AREAS, f.area) + '</fieldset><fieldset><legend>Комментарий</legend><textarea class="no" id="nt" aria-label="Комментарий" placeholder="Что именно сделать, от какого числа, для кого">' + esc(f.note) + '</textarea></fieldset>';
+    $('#fx').innerHTML = h;
+  }
+  function setField(k, v) {
+    f.own[k] = true;
+    if (k === 'per') { f.every = parseInt(v, 10); f.unit = v.slice(-1); f.own.every = true; }
+    else if (k === 'lead') f.lead = +v; else if (k === 'book') { f.book = !f.book; f.own.lead = true; }
+    else if (k === 'kind') { f.kind = v; f.own.kind = true; } else f[k] = v;
+    head(); fields();
+  }
+  function store() {
+    if (f.id === null) read(); else f.title = $('#tx').value.trim();
+    if (!f.title) return;
+    if ($('#nt')) f.note = $('#nt').value.trim();
+    var now = Pora.today(), old = f.id ? byId(f.id) : null, o = { title: f.title, note: f.note, area: f.area, kind: f.kind, every: f.every, unit: f.unit, mode: f.mode, due: f.due, time: f.time, lead: f.lead, book: f.book };
+    if (old) {
+      o.id = old.id; o.created = old.created; o.log = old.log; o.paused = old.paused;
+      if (old.kind === f.kind && f.due === f.due0) { o.due = old.due; o.anchor = old.anchor; o.snooze = old.snooze; o.booked = old.booked; o.bookTime = old.bookTime; o.seen = old.seen && old.lead === f.lead; }
+      if (old.done && f.due === f.due0) o.done = old.done;
+    }
+    var t = Pora.make(o, now), had = f.id; put(t); save(); close(); render();
+    var e = Pora.eff(t); say(had ? 'Сохранено' : e ? 'Записано: ' + Pora.when(e, now) : 'Записано');
+    if (!had && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
+  }
+  function booking(id) {
+    var t = byId(id);
+    openSheet(bar('Отмена', 'Запись') + '<div class="in"><section class="dt"><h3>' + esc(t.title) + '</h3><p class="s">На какой день вы записались?</p></section><div class="card gap"><label class="ln"><span>Дата</span><input type="date" id="bd" value="' + Pora.eff(t) + '"></label><label class="ln"><span>Время</span><input type="time" id="bt" value=""></label></div><button class="b go w gap" data-act="bookok" data-id="' + esc(id) + '">Запомнить</button><p class="fine">В этот день утром придёт напоминание, а если указать время, то и в этот час.</p></div>');
+  }
+
+  // ---------- уведомления ----------
+  var lost = false, sub = null, busy = false, syncInfo = {};
+  try { syncInfo = JSON.parse(localStorage.getItem(SKEY) || '{}'); } catch (e) {}
+  function can() { return !!('serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window); }
+  async function key() { var k = null; try { k = JSON.parse(localStorage.getItem(KKEY)); } catch (e) {} if (!k || !k.jwk) { k = await PoraPush.newKey(); localStorage.setItem(KKEY, JSON.stringify(k)); } return k; }
+  async function subscribe() { var k = await key(); sub = await reg.pushManager.getSubscription(); if (sub && sub.options && sub.options.applicationServerKey && PoraPush.b64u(sub.options.applicationServerKey) !== k.pub) { await sub.unsubscribe(); sub = null; } if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: PoraPush.un(k.pub) }); return sub; }
+  async function post(o) { var r = await fetch(st.set.url, { method: 'POST', body: JSON.stringify(o), keepalive: true, credentials: 'omit' }); return r.json(); }
+  function pageUrl() { return location.origin + location.pathname.replace(/[^/]*$/, ''); }
+  function syncSoon() { clearTimeout(syncSoon.t); syncSoon.t = setTimeout(sync, 1200); }
+  async function sync(force) {
+    if (busy || !st.set.push || !goodUrl(st.set.url) || !sub) return false;
+    var w = Pora.wakes(st.tasks, st.set, Date.now()), mark = sub.endpoint.slice(-24) + '|' + st.set.url.slice(-24) + '|' + w.slice(0, 40).join(), age = Date.now() - (syncInfo.at || 0);
+    if (!force && syncInfo.ok && syncInfo.mark === mark && age < 5 * 864e5) return true;
+    busy = true;
+    try { var r = await post(await PoraPush.plan({ key: await key(), sub: sub.toJSON(), wakes: w, url: pageUrl() })); syncInfo = { ok: !!r.ok, at: Date.now(), mark: mark, n: w.length }; }
+    catch (e) { syncInfo = { ok: false, at: syncInfo.at || 0 }; }
+    busy = false; try { localStorage.setItem(SKEY, JSON.stringify(syncInfo)); } catch (e) {}
+    var now = Pora.wakes(st.tasks, st.set, Date.now()).slice(0, 40).join(); if (syncInfo.ok && mark.slice(-now.length) !== now) syncSoon();
+    return syncInfo.ok;
+  }
+  async function checkSub() {
+    if (!st.set.push || !can() || !reg) return;
+    try { if (Notification.permission === 'granted') { await subscribe(); lost = false; } else lost = true; } catch (e) { sub = null; lost = true; }
+    $('#gdot').hidden = !lost; if (sub) sync();
+  }
+  async function turnOn() {
+    try {
+      var p = await Notification.requestPermission(); if (p !== 'granted') { say('Айфон не дал разрешение. Его можно включить в настройках телефона: Уведомления, Пора'); return settings(); }
+      reg = reg || await navigator.serviceWorker.ready; await subscribe(); st.set.push = true; lost = false; save(); await settings();
+    } catch (e) { say('Не получилось включить: ' + (e && e.message || e)); }
+  }
+  async function connect() {
+    var u = ($('#gu').value || '').trim(); if (!goodUrl(u)) return say('Адрес должен начинаться с https://script.google.com/macros/s/ и кончаться на /exec');
+    st.set.url = u; save(); say('Проверяю связь'); var ok = await sync(true); await settings(); say(ok ? 'Будильник подключён' : 'Будильник не ответил. Проверьте адрес и что доступ открыт «Все»');
+  }
+  async function trial() {
+    if (!goodUrl(st.set.url)) { var c = Pora.digest(st.tasks, Date.now()); await reg.showNotification(c.title, { body: c.body, tag: c.tag, icon: 'icon-180.png', lang: 'ru' }); return say('Так будет выглядеть уведомление'); }
+    say('Посылаю сигнал. Закройте программу и подождите несколько секунд');
+    try { var r = await post(await PoraPush.test({ key: await key(), sub: sub.toJSON(), url: pageUrl() })); if (!r.ok) say('Сигнал не прошёл, код ' + (r.code || r.error)); } catch (e) { say('Нет связи с будильником'); }
+  }
+  async function lastSignal() { try { var r = await (await caches.open(DATA)).match('signal'); return r ? +(await r.text()) : 0; } catch (e) { return 0; } }
+  function clock(ms) { var d = new Date(ms); return Pora.when(Pora.today(ms), Pora.today()) + ' в ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+
+  // ---------- настройки ----------
+  var GUIDE = '<ol><li>На компьютере откройте script.google.com и нажмите «Новый проект».</li><li>Сотрите всё, что там есть, вставьте код и нажмите на дискету.</li><li>Справа вверху: «Начать развертывание», «Новое развертывание», тип «Веб-приложение».</li><li>«Запуск от имени»: от моего. «У кого есть доступ»: все. Нажмите «Развернуть» и разрешите доступ своему Google.</li><li>Скопируйте адрес веб-приложения и вставьте его ниже в телефоне.</li></ol>';
+  async function settings() {
+    var s = st.set, on = s.push && can() && window.Notification && Notification.permission === 'granted' && !lost, sig = await lastSignal(), n;
+    if (!can()) n = '<b>Уведомления</b><p>' + (iphone() && !standalone() ? 'Заработают, когда откроете «Пора» с иконки на экране телефона.' : 'Этот браузер их не умеет. Нужен айфон с iOS 16.4 или новее, и открывать нужно с иконки.') + '</p>';
+    else if (!on) n = '<b>Уведомления ' + (s.push ? 'отвалились' : 'выключены') + '</b><p>Если дело ждёт, а вы сегодня не заходили, телефон напомнит сам.</p><button class="b go" data-act="on">' + (s.push ? 'Включить снова' : 'Включить') + '</button>';
+    else if (!goodUrl(s.url)) n = '<b>Остался один шаг</b><p>Айфон не даёт иконке будить себя самой. Нужен будильник в вашем Google: он бесплатный и ставится один раз. Названий дел он не видит, только время.</p>' + GUIDE + '<div class="btns gap"><button class="b k" data-act="code">Скопировать код</button><button class="b" data-act="trial">Показать пример</button></div><input class="gap" type="url" id="gu" aria-label="Адрес веб-приложения" placeholder="https://script.google.com/macros/s/…" autocomplete="off" autocapitalize="off" style="margin-top:14px"><button class="b go" data-act="connect">Подключить</button>';
+    else n = '<b class="' + (syncInfo.ok ? 'good' : 'badt') + '">' + (syncInfo.ok ? 'Уведомления работают' : 'Будильник не отвечает') + '</b><p>' + (syncInfo.ok ? (sig ? 'Последнее пришло ' + clock(sig) + '.' : 'Ни одного ещё не приходило.') : 'Попробую ещё раз, когда откроете программу с интернетом.') + '</p><div class="btns"><button class="b" data-act="trial">Проверить сейчас</button><button class="b" data-act="unlink">Отключить</button></div>';
+    openSheet(bar('Закрыть', 'Настройки') + '<div class="in"><section class="card st">' + n + '</section><div class="card gap"><label class="ln"><span>Напоминать в<small>Все дела дня одним уведомлением</small></span><input type="time" id="s1" value="' + s.time + '"></label><div class="ln"><span>Ещё раз вечером<small>Только если что-то не сделано</small></span><button class="sw" role="switch" aria-label="Ещё раз вечером" data-act="eve" aria-checked="' + s.eve + '"></button></div>' + (s.eve ? '<label class="ln"><span>Вечером в</span><input type="time" id="s2" value="' + s.eveTime + '"></label>' : '') + '</div>' +
+      '<section class="card st gap"><b>Копия дел</b><p>' + (s.copyAt ? 'Последнюю сохранили ' + Pora.when(s.copyAt, Pora.today()) + '.' : 'Ещё не сохраняли.') + ' Пригодится, если смените телефон или удалите иконку.</p><div class="btns"><button class="b" data-act="export">Сохранить копию</button><button class="b" data-act="import">Вернуть из копии</button></div><input type="file" id="fl" accept=".json,application/json,text/plain" hidden></section>' +
+      '<p class="fine">Дела и комментарии лежат только в этом телефоне и никуда не отправляются. Версия ' + VER + '.</p></div>');
+  }
+  async function exportAll() {
+    var o = Pora.copy(st); o.tasks.forEach(function (t) { delete t.prev; }); o.app = 'pora';
+    var text = JSON.stringify(o, null, 1), nm = 'pora-kopiya-' + Pora.today() + '.json', ok = false;
+    try {
+      var file = new File([text], nm, { type: 'application/json' });
+      if (navigator.canShare && !navigator.canShare({ files: [file] })) file = new File([text], nm.replace('.json', '.txt'), { type: 'text/plain' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); ok = true; }
+      else { var a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 2e4); ok = true; }
+    } catch (e) { if (e && e.name === 'AbortError') return; say('Не получилось сохранить копию'); }
+    if (ok) { st.set.copyAt = Pora.today(); save(); render(); if (!sheet.hidden) settings(); say('Копия сохранена'); }
+  }
+  async function importFile(file) {
+    try {
+      var s = clean(JSON.parse(await file.text())), old = st, had = st.tasks.length;
+      s.set.push = st.set.push; if (st.set.url) s.set.url = st.set.url;
+      st = s; save(); close(); render(); say('Вернул дел: ' + s.tasks.length + (had ? '. Прежние заменены' : ''), function () { st = old; save(); render(); });
+    } catch (e) { say('Это не похоже на копию из «Пора»'); }
+  }
+
+  // ---------- нажатия ----------
+  var ACT = {
+    tab: function (b) { tab = b.dataset.v; render(); window.scrollTo(0, 0); }, filt: function (b) { filt = b.dataset.v; render(); },
+    new: function () { form(null); }, close: close, settings: settings, open: function (b) { detail(b.dataset.id); }, edit: function (b) { form(b.dataset.id); }, save: store,
+    done: function (b) { var id = b.dataset.id, r = b.closest('.row'); r.classList.add('ok'); r.querySelector('.fg').setAttribute('stroke-dasharray', '75.4 100'); finish(id, Pora.today()); setTimeout(render, 380); },
+    done2: function (b) { var id = b.dataset.id, d = b.dataset.v; close(); finish(id, d); render(); }, undone: function (b) { unfinish(b.dataset.id); },
+    skip: function (b) { change(b.dataset.id, function (t) { return Pora.skip(t, Pora.today()); }, function (t) { return 'Пропустили. Следующий раз ' + Pora.when(t.due, Pora.today()); }); },
+    snooze: function (b) { change(b.dataset.id, function (t) { return Pora.snooze(t, b.dataset.v); }, function (t) { return 'Перенёс: ' + Pora.when(t.snooze, Pora.today()); }); },
+    pause: function (b) { change(b.dataset.id, function (t) { t = Pora.copy(t); t.paused = !t.paused; if (!t.paused && Pora.diff(t.due, Pora.today()) < 0) t.due = Pora.today(); return t; }, function (t) { return t.paused ? 'На паузе' : 'Снова напоминаю'; }); },
+    seen: function (b) { change(b.dataset.id, function (t) { t = Pora.copy(t); t.seen = true; return t; }, function (t) { return 'Напомню ' + Pora.when(Pora.eff(t), Pora.today()); }); },
+    del: function (b) { var i = st.tasks.findIndex(function (t) { return t.id === b.dataset.id; }), t = st.tasks[i]; st.tasks.splice(i, 1); save(); close(); render(); say('Удалено', function () { st.tasks.splice(i, 0, t); save(); render(); }); },
+    book: function (b) { booking(b.dataset.id); }, bookok: function (b) { var d = $('#bd').value, h = $('#bt').value; if (!Pora.isDate(d)) return say('Укажите дату'); change(b.dataset.id, function (t) { return Pora.book(t, d, Pora.isTime(h) ? h : null); }, function (t) { return 'Записано: ' + Pora.when(t.snooze, Pora.today()) + (t.bookTime ? ' в ' + t.bookTime : ''); }); },
+    set: function (b) { setField(b.dataset.k, b.dataset.v); }, undo: function () { var u = undo; toastEl.hidden = true; undo = null; if (u) u(); },
+    idea: function (b) { var n = Pora.today(), p = Pora.parse(IDEAS[+b.dataset.i], n); if (!p.due) p.due = Pora.add(n, p.lead || 0, 'd'); put(Pora.make(p, n)); save(); render(); say('Добавлено: ' + Pora.when(p.due, n)); },
+    on: turnOn, connect: connect, trial: trial, eve: function () { st.set.eve = !st.set.eve; save(); settings(); },
+    unlink: async function () { try { await post({ op: 'off' }); } catch (e) {} try { if (sub) await sub.unsubscribe(); } catch (e) {} sub = null; st.set.push = false; syncInfo = {}; try { localStorage.removeItem(SKEY); } catch (e) {} save(); settings(); say('Уведомления выключены'); },
+    code: function () { fetch('budilnik.txt').then(function (r) { return r.text(); }).then(function (t) { return navigator.clipboard.writeText(t); }).then(function () { say('Код скопирован'); }).catch(function () { say('Не получилось скопировать, нужен интернет'); }); },
+    export: exportAll, import: function () { $('#fl').click(); }
+  };
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-act]'); if (b && ACT[b.dataset.act]) ACT[b.dataset.act](b); });
+  document.addEventListener('input', function (e) {
+    var t = e.target; if (!f && t.id !== 's1' && t.id !== 's2') return;
+    if (t.id === 'tx') { var k = [f.kind, f.every, f.unit, f.mode, f.due, f.time, f.lead, f.area, f.book].join(); read(); if ($('#nt')) f.note = $('#nt').value; if (k !== [f.kind, f.every, f.unit, f.mode, f.due, f.time, f.lead, f.area, f.book].join()) fields(); }
+    else if (t.id === 'ev') { var n = parseInt(t.value, 10); if (n > 0 && n <= 400) { f.every = n; f.own.every = f.own.kind = true; head(); } }
+    else if (t.id === 'nt') f.note = t.value;
+  });
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.id === 'ut') { f.unit = t.value; f.own.every = f.own.kind = true; head(); fields(); }
+    else if (t.id === 'ev') fields();
+    else if (t.id === 'du') { if (Pora.isDate(t.value)) { f.due = t.value; f.own.due = f.own.kind = true; } head(); fields(); }
+    else if (t.id === 'tm') { f.time = Pora.isTime(t.value) ? t.value : ''; f.own.time = true; head(); fields(); }
+    else if (t.id === 's1' && Pora.isTime(t.value)) { st.set.time = t.value; save(); } else if (t.id === 's2' && Pora.isTime(t.value)) { st.set.eveTime = t.value; save(); }
+    else if (t.id === 'fl' && t.files[0]) importFile(t.files[0]);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !sheet.hidden) close();
+    if (e.key === 'Enter' && e.target.id === 'tx' && !e.isComposing) { e.preventDefault(); store(); }
+  });
+  function wake() { if (document.visibilityState !== 'visible') return; if (shownDay !== Pora.today() && sheet.hidden) render(); badge(); if (st.set.push) checkSub(); }
+  document.addEventListener('visibilitychange', wake); window.addEventListener('online', function () { sync(); });
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') { clearTimeout(syncSoon.t); sync(); } });
+
+  render(); badge(); rescue();
+  if (location.hash === '#new') form(null);
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then(function () { return navigator.serviceWorker.ready; }).then(function (r) { reg = r; checkSub(); }).catch(function () {});
+})();
+
+</script>
+</body>
+</html>
