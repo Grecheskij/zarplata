@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Пора</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-L6E+AIM4wfLIscHUWtIkGIDiIjUGVk/w1WgDJOOlZvE='; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-V21OPrHEdH8HiL39I/nxG8AAesq/l0BfQI6VN5oduvw='; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no,date=no,address=no">
@@ -477,7 +477,7 @@ var PoraPush = (function () {
 /* «Пора»: экран. Дела лежат в localStorage этого телефона, копия для уведомлений в Cache Storage. */
 (function () {
   'use strict';
-  var KEY = 'pora-state', KKEY = 'pora-key', SKEY = 'pora-sync', DATA = 'pora-data', VER = '0.2';
+  var KEY = 'pora-state', KKEY = 'pora-key', SKEY = 'pora-sync', DATA = 'pora-data', VER = '0.3';
   var AREAS = [['home', 'Дом'], ['health', 'Здоровье'], ['work', 'Работа'], ['other', 'Другое']];
   var $ = function (s) { return document.querySelector(s); }, main = $('#main'), sheet = $('#sheet'), toastEl = $('#toast');
   var IDEAS = ['Сменить постельное бельё раз в 2 недели', 'Почистить пылесос раз в неделю', 'Полить цветы каждые 3 дня', 'Сменить зубную щётку раз в квартал', 'Осмотр у стоматолога раз в полгода, предупредить за 2 недели', 'Передать показания счётчиков каждое 20 число', 'Сдать отчёт раз в квартал, предупредить за неделю'];
@@ -558,6 +558,8 @@ var PoraPush = (function () {
       var p = Pora.parse(x, Pora.today()); return st.tasks.some(function (t) { return t.title === p.title; }) ? '' : '<button class="ex" data-act="idea" data-i="' + i + '"><div><b>' + esc(p.title) + '</b><span>' + esc(cap(Pora.everyText(p.every, p.unit))) + (p.lead ? ', предупредит заранее' : '') + '</span></div><i>Добавить</i></button>';
     }).join('') + '</div>';
   }
+  // Просим о копии не раньше чем через неделю после первого дела и потом раз в месяц.
+  function copyDue(now) { return st.set.copyAt ? Pora.diff(now, st.set.copyAt) > 30 : st.tasks.length >= 3 && st.tasks.some(function (t) { return Pora.diff(now, t.created) >= 7; }); }
   function render() {
     var now = Pora.today(), b = Pora.board(st.tasks, now), h = '';
     shownDay = now;
@@ -577,7 +579,7 @@ var PoraPush = (function () {
         }
         h += leads(b.lead, now) + group('Ближайшая неделя', b.soon, now) + group('Без срока', b.free.filter(function (t) { return Pora.last(t) !== now; }), now) + group('Сделано сегодня', b.done, now, true);
         if (st.tasks.length < 3) h += ideas();
-        if (st.tasks.length >= 5 && (!st.set.copyAt || Pora.diff(now, st.set.copyAt) > 30)) h += '<section class="tip gap"><b>Сохраните копию дел</b><p>Дела есть только в этом телефоне. Если он потеряется, вернуть их можно будет только из копии.</p><button class="b" data-act="export">Сохранить копию</button></section>';
+        if (copyDue(now)) h += '<section class="tip gap"><b>Сохраните копию дел</b><p>Дела есть только в этом телефоне. Если он потеряется, вернуть их можно будет только из копии.</p><button class="b" data-act="export">Сохранить копию</button></section>';
       }
     } else {
       var a = st.tasks.filter(function (t) { return filt === 'all' || t.area === filt; });
@@ -663,7 +665,7 @@ var PoraPush = (function () {
   function fields() {
     var now = Pora.today(), h = '<fieldset><legend>Когда</legend><div class="seg">' + [['repeat', 'Повторять'], ['once', 'Один раз'], ['free', 'Без срока']].map(function (x) { return '<button data-act="set" data-k="kind" data-v="' + x[0] + '" aria-pressed="' + (f.kind === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div></fieldset>';
     if (f.kind === 'repeat') {
-      h += '<fieldset>' + chips('per', [['1d', 'Каждый день'], ['2d', 'Через день'], ['1w', 'Неделя'], ['2w', '2 недели'], ['1m', 'Месяц'], ['3m', 'Квартал'], ['6m', 'Полгода'], ['1y', 'Год']], f.every + f.unit) + '</fieldset><div class="card gap"><label class="ln"><span>Или каждые</span><input type="number" inputmode="numeric" min="1" max="400" id="ev" value="' + f.every + '"><select id="ut">' + [['d', 'дн.'], ['w', 'нед.'], ['m', 'мес.'], ['y', 'г.']].map(function (x) { return '<option value="' + x[0] + '"' + (f.unit === x[0] ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select></label><label class="ln"><span>Ближайший раз</span><input type="date" id="du" value="' + f.due + '"></label></div>' +
+      h += '<fieldset>' + chips('per', [['1d', 'Каждый день'], ['2d', 'Через день'], ['1w', 'Неделя'], ['2w', '2 недели'], ['1m', 'Месяц'], ['3m', 'Квартал'], ['6m', 'Полгода'], ['1y', 'Год']], f.every + f.unit) + '</fieldset><div class="card gap"><label class="ln"><span>Или каждые</span><input type="number" inputmode="numeric" min="1" max="400" id="ev" value="' + f.every + '"><select id="ut" aria-label="Дней, недель, месяцев или лет">' + [['d', 'дн.'], ['w', 'нед.'], ['m', 'мес.'], ['y', 'г.']].map(function (x) { return '<option value="' + x[0] + '"' + (f.unit === x[0] ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select></label><label class="ln"><span>Ближайший раз</span><input type="date" id="du" value="' + f.due + '"></label></div>' +
         '<fieldset><legend>Следующий раз считать</legend><div class="card" role="radiogroup"><button class="opt" role="radio" data-act="set" data-k="mode" data-v="done" aria-checked="' + (f.mode === 'done') + '"><i></i><div><b>От дня, когда сделали</b><span>Для дома: сделали позже, и следующий раз сдвинулся</span></div></button><button class="opt" role="radio" data-act="set" data-k="mode" data-v="plan" aria-checked="' + (f.mode === 'plan') + '"><i></i><div><b>По календарю</b><span>Для отчётов: срок стоит, даже если сделали позже</span></div></button></div></fieldset>';
     } else if (f.kind === 'once') h += '<fieldset>' + chips('due', [[now, 'Сегодня'], [Pora.add(now, 1, 'd'), 'Завтра'], [Pora.add(now, 1, 'w'), 'Через неделю']], f.due) + '</fieldset><div class="card gap"><label class="ln"><span>Дата</span><input type="date" id="du" value="' + f.due + '"></label></div>';
     if (f.kind !== 'free') h += '<div class="card gap"><label class="ln"><span>Напомнить в<small>' + (f.time ? 'Отдельно, в это время' : 'Вместе со всеми, в ' + st.set.time) + '</small></span><input type="time" id="tm" value="' + f.time + '"></label></div>' +
@@ -724,7 +726,7 @@ var PoraPush = (function () {
   }
   async function turnOn() {
     try {
-      var p = await Notification.requestPermission(); if (p !== 'granted') { say('Айфон не дал разрешение. Его можно включить в настройках телефона: Уведомления, Пора'); return settings(); }
+      var p = await Notification.requestPermission(); if (p !== 'granted') { say('Разрешение не дано. Включить его можно в настройках телефона: Уведомления, Пора'); return settings(); }
       reg = reg || await navigator.serviceWorker.ready; await subscribe(); st.set.push = true; lost = false; save(); await settings();
     } catch (e) { say('Не получилось включить: ' + (e && e.message || e)); }
   }
@@ -750,7 +752,7 @@ var PoraPush = (function () {
     else n = '<b class="' + (syncInfo.ok ? 'good' : 'badt') + '">' + (syncInfo.ok ? 'Уведомления работают' : 'Будильник не отвечает') + '</b><p>' + (syncInfo.ok ? (sig ? 'Последнее пришло ' + clock(sig) + '.' : 'Ни одного ещё не приходило.') : 'Попробую ещё раз, когда откроете программу с интернетом.') + '</p><div class="btns"><button class="b" data-act="trial">Проверить сейчас</button><button class="b" data-act="unlink">Отключить</button></div>';
     openSheet(bar('Закрыть', 'Настройки') + '<div class="in"><section class="card st">' + n + '</section><div class="card gap"><label class="ln"><span>Напоминать в<small>Все дела дня одним уведомлением</small></span><input type="time" id="s1" value="' + s.time + '"></label><div class="ln"><span>Ещё раз вечером<small>Только если что-то не сделано</small></span><button class="sw" role="switch" aria-label="Ещё раз вечером" data-act="eve" aria-checked="' + s.eve + '"></button></div>' + (s.eve ? '<label class="ln"><span>Вечером в</span><input type="time" id="s2" value="' + s.eveTime + '"></label>' : '') + '</div>' +
       '<section class="card st gap"><b>Копия дел</b><p>' + (s.copyAt ? 'Последнюю сохранили ' + Pora.when(s.copyAt, Pora.today()) + '.' : 'Ещё не сохраняли.') + ' Пригодится, если смените телефон или удалите иконку.</p><div class="btns"><button class="b" data-act="export">Сохранить копию</button><button class="b" data-act="import">Вернуть из копии</button></div><input type="file" id="fl" accept=".json,application/json,text/plain" hidden></section>' +
-      '<p class="fine">Дела и комментарии лежат только в этом телефоне и никуда не отправляются. Версия ' + VER + '.</p></div>');
+      '<p class="fine">Дела и комментарии лежат только в этом телефоне' + (goodUrl(s.url) ? '. Будильнику уходит только время напоминаний и адрес телефона, без названий' : ' и никуда не отправляются') + '. Версия ' + VER + '.</p></div>');
   }
   async function exportAll() {
     var o = Pora.copy(st); o.tasks.forEach(function (t) { delete t.prev; }); o.app = 'pora';

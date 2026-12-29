@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Пора</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src @@HASH@@; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no,date=no,address=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Пора">
+<meta name="theme-color" content="#eef0f3" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0f1217" media="(prefers-color-scheme:dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<style>
+@@CSS@@
+</style>
+</head>
+<body>
+<header class="top"><div><p id="date"></p><h1 id="h">Сегодня</h1></div><button class="gear" data-act="settings" aria-label="Настройки"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg><i id="gdot" hidden></i></button></header>
+<main id="main"></main>
+<nav class="dock"><button data-act="tab" data-v="today" id="t1">Сегодня<b id="cnt" hidden></b></button><button class="plus" data-act="new" aria-label="Новое дело"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button data-act="tab" data-v="all" id="t2">Все дела</button></nav>
+<div id="sheet" role="dialog" aria-modal="true" hidden></div>
+<div id="toast" role="status" hidden></div>
+<script>
+@@JS@@
+</script>
+</body>
+</html>
