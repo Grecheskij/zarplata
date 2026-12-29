@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Пора</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sqoegETAQD1QIztPH7iiatJS3tz5NI1fVbH3x8jIY2o='; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-L6E+AIM4wfLIscHUWtIkGIDiIjUGVk/w1WgDJOOlZvE='; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no,date=no,address=no">
@@ -195,6 +195,8 @@ var Pora = (function () {
     if (u === 'm') return n === 1 ? 'раз в месяц' : n === 3 ? 'раз в квартал' : n === 6 ? 'раз в полгода' : 'раз в ' + n + ' ' + plural(n, 'месяц', 'месяца', 'месяцев');
     return n === 1 ? 'раз в год' : 'раз в ' + n + ' ' + plural(n, 'год', 'года', 'лет');
   }
+
+  function leadText(n) { return n === 1 ? 'день' : n === 7 ? 'неделю' : n === 30 ? 'месяц' : n % 7 === 0 ? n / 7 + ' ' + plural(n / 7, 'неделю', 'недели', 'недель') : days(n); }
 
   // ---------- сроки ----------
   function eff(t) { return t.snooze || t.due || null; }
@@ -414,7 +416,7 @@ var Pora = (function () {
     return t;
   }
 
-  return { add: add, diff: diff, today: today, at: at, wday: wday, WD: WD, MON: MON, parts: parts, isDate: isDate, isTime: isTime, plural: plural, days: days, dateText: dateText, when: when, everyText: everyText, eff: eff, last: last, open: open, next: next, state: state, progress: progress, complete: complete, skip: skip, snooze: snooze, book: book, timeOf: timeOf, board: board, digest: digest, wakes: wakes, parse: parse, make: make, copy: copy, order: order };
+  return { add: add, diff: diff, today: today, at: at, wday: wday, WD: WD, MON: MON, parts: parts, isDate: isDate, isTime: isTime, plural: plural, days: days, dateText: dateText, when: when, everyText: everyText, leadText: leadText, eff: eff, last: last, open: open, next: next, state: state, progress: progress, complete: complete, skip: skip, snooze: snooze, book: book, timeOf: timeOf, board: board, digest: digest, wakes: wakes, parse: parse, make: make, copy: copy, order: order };
 })();
 
 /* «Пора»: сигнал для уведомлений. Всё подписывается на телефоне, ключ телефон не покидает.
@@ -475,7 +477,7 @@ var PoraPush = (function () {
 /* «Пора»: экран. Дела лежат в localStorage этого телефона, копия для уведомлений в Cache Storage. */
 (function () {
   'use strict';
-  var KEY = 'pora-state', KKEY = 'pora-key', SKEY = 'pora-sync', DATA = 'pora-data', VER = '0.1';
+  var KEY = 'pora-state', KKEY = 'pora-key', SKEY = 'pora-sync', DATA = 'pora-data', VER = '0.2';
   var AREAS = [['home', 'Дом'], ['health', 'Здоровье'], ['work', 'Работа'], ['other', 'Другое']];
   var $ = function (s) { return document.querySelector(s); }, main = $('#main'), sheet = $('#sheet'), toastEl = $('#toast');
   var IDEAS = ['Сменить постельное бельё раз в 2 недели', 'Почистить пылесос раз в неделю', 'Полить цветы каждые 3 дня', 'Сменить зубную щётку раз в квартал', 'Осмотр у стоматолога раз в полгода, предупредить за 2 недели', 'Передать показания счётчиков каждое 20 число', 'Сдать отчёт раз в квартал, предупредить за неделю'];
@@ -544,7 +546,7 @@ var PoraPush = (function () {
     return a.length ? '<h2>Заранее</h2><ul class="card">' + a.map(function (t) {
       var d = Pora.state(t, now);
       return '<li class="lead"><b>' + esc((t.book ? 'Пора записаться: ' : '') + t.title) + '</b><p>Срок ' + esc(Pora.when(d.date, now)) + ', осталось ' + Pora.days(d.days) + '</p><div class="btns">' +
-        (t.book ? '<button class="b k" data-act="book" data-id="' + esc(t.id) + '">Записался</button>' : '') + '<button class="b" data-act="seen" data-id="' + esc(t.id) + '">' + (t.book ? 'Без записи' : 'Помню') + '</button><button class="b" data-act="open" data-id="' + esc(t.id) + '">Открыть</button></div></li>';
+        (t.book ? '<button class="b k" data-act="book" data-id="' + esc(t.id) + '">Запись есть</button>' : '') + '<button class="b" data-act="seen" data-id="' + esc(t.id) + '">' + (t.book ? 'Не нужно' : 'Понятно') + '</button><button class="b" data-act="open" data-id="' + esc(t.id) + '">Открыть</button></div></li>';
     }).join('') + '</ul>' : '';
   }
   function installTip() {
@@ -613,11 +615,11 @@ var PoraPush = (function () {
     var s = Pora.state(t, now), h = Pora.timeOf(t), i = '<button data-act="edit" data-id="' + esc(id) + '">Изменить</button>';
     var line = s.kind === 'over' ? 'Срок был ' + Pora.when(s.date, now) + ', ждёт ' + Pora.days(-s.days) : s.days !== null ? cap(Pora.when(s.date, now)) + (h ? ' в ' + h : '') + (s.days > 6 ? ', через ' + Pora.days(s.days) : '') : t.done ? 'Сделано ' + Pora.when(t.done, now) : t.paused ? 'На паузе, не напоминает' : 'Без срока';
     var b = function (act, text, cls, v) { return '<button class="b ' + (cls || '') + '" data-act="' + act + '" data-id="' + esc(id) + '"' + (v ? ' data-v="' + v + '"' : '') + '>' + text + '</button>'; };
-    var html = bar('Закрыть', '', i) + '<div class="in ' + t.area + '" style="--c:var(--' + t.area + ')"><section class="dt"><p class="a">' + areaName(t.area) + '</p><h3>' + esc(t.title) + '</h3><p class="s">' + esc(line) + '</p><p class="s">' + esc(rhythm(t)) + (t.kind === 'repeat' ? (t.mode === 'plan' ? ', по календарю' : ', от дня, когда сделали') : '') + (t.lead ? '. Предупредит за ' + Pora.days(t.lead) : '') + '</p>' +
+    var html = bar('Закрыть', '', i) + '<div class="in ' + t.area + '" style="--c:var(--' + t.area + ')"><section class="dt"><p class="a">' + areaName(t.area) + '</p><h3>' + esc(t.title) + '</h3><p class="s">' + esc(line) + '</p><p class="s">' + esc(rhythm(t)) + (t.kind === 'repeat' ? (t.mode === 'plan' ? ', по календарю' : ', от дня, когда сделали') : '') + (t.lead ? '. Предупредит за ' + Pora.leadText(t.lead) : '') + '</p>' +
       (s.days !== null && t.kind === 'repeat' ? '<div class="bd"><i style="width:' + Math.round(Pora.progress(t, now) * 100) + '%"></i></div>' : '') + (t.note ? '<p class="n">' + esc(t.note) + '</p>' : '') + '</section>';
     if (Pora.open(t)) {
       html += '<div class="gap">' + b('done2', 'Сделано', 'go w', now) + '</div>';
-      if (t.kind === 'repeat') html += '<div class="btns gap">' + b('done2', 'Сделал вчера', '', Pora.add(now, -1, 'd')) + (t.book && !t.booked ? b('book', 'Записался') : '') + b('skip', 'Пропустить этот раз') + '</div>';
+      if (t.kind === 'repeat') html += '<div class="btns gap">' + b('done2', 'Сделано вчера', '', Pora.add(now, -1, 'd')) + (t.book && !t.booked ? b('book', 'Запись есть') : '') + b('skip', 'Пропустить этот раз') + '</div>';
       if (t.kind !== 'free') html += '<h2>Перенести</h2><div class="grid">' + b('snooze', 'На завтра', '', Pora.add(now, 1, 'd')) + b('snooze', 'На 3 дня', '', Pora.add(now, 3, 'd')) + b('snooze', 'На неделю', '', Pora.add(now, 1, 'w')) + '</div>';
     }
     if (t.log && t.log.length) html += '<p class="hist">Делали: ' + esc(t.log.slice(-6).reverse().map(function (d) { return Pora.when(d, now); }).join(', ')) + (t.log.length > 6 ? ' и раньше, всего ' + t.log.length : '') + '</p>';
@@ -653,7 +655,7 @@ var PoraPush = (function () {
     else {
       s = f.kind === 'repeat' ? cap(Pora.everyText(f.every, f.unit)) + ', ближайший раз ' + Pora.when(f.due, now) : f.kind === 'once' ? 'Один раз, ' + Pora.when(f.due, now) : 'Без срока, просто заметка';
       if (f.kind !== 'free' && f.time) s += ' в ' + f.time;
-      if (f.kind !== 'free' && f.lead) s += '. Предупрежу за ' + Pora.days(f.lead);
+      if (f.kind !== 'free' && f.lead) s += '. Предупрежу за ' + Pora.leadText(f.lead);
       s = '<b>' + esc(f.title) + '</b><br>' + esc(s);
     }
     $('#un').innerHTML = s; $('#sv').disabled = !f.title;
@@ -692,7 +694,7 @@ var PoraPush = (function () {
   }
   function booking(id) {
     var t = byId(id);
-    openSheet(bar('Отмена', 'Запись') + '<div class="in"><section class="dt"><h3>' + esc(t.title) + '</h3><p class="s">На какой день вы записались?</p></section><div class="card gap"><label class="ln"><span>Дата</span><input type="date" id="bd" value="' + Pora.eff(t) + '"></label><label class="ln"><span>Время</span><input type="time" id="bt" value=""></label></div><button class="b go w gap" data-act="bookok" data-id="' + esc(id) + '">Запомнить</button><p class="fine">В этот день утром придёт напоминание, а если указать время, то и в этот час.</p></div>');
+    openSheet(bar('Отмена', 'Запись') + '<div class="in"><section class="dt"><h3>' + esc(t.title) + '</h3><p class="s">На какой день запись?</p></section><div class="card gap"><label class="ln"><span>Дата</span><input type="date" id="bd" value="' + Pora.eff(t) + '"></label><label class="ln"><span>Время</span><input type="time" id="bt" value=""></label></div><button class="b go w gap" data-act="bookok" data-id="' + esc(id) + '">Запомнить</button><p class="fine">В этот день утром придёт напоминание, а если указать время, то и в этот час.</p></div>');
   }
 
   // ---------- уведомления ----------
@@ -776,7 +778,7 @@ var PoraPush = (function () {
     done: function (b) { var id = b.dataset.id, r = b.closest('.row'); r.classList.add('ok'); r.querySelector('.fg').setAttribute('stroke-dasharray', '75.4 100'); finish(id, Pora.today()); setTimeout(render, 380); },
     done2: function (b) { var id = b.dataset.id, d = b.dataset.v; close(); finish(id, d); render(); }, undone: function (b) { unfinish(b.dataset.id); },
     skip: function (b) { change(b.dataset.id, function (t) { return Pora.skip(t, Pora.today()); }, function (t) { return 'Пропустили. Следующий раз ' + Pora.when(t.due, Pora.today()); }); },
-    snooze: function (b) { change(b.dataset.id, function (t) { return Pora.snooze(t, b.dataset.v); }, function (t) { return 'Перенёс: ' + Pora.when(t.snooze, Pora.today()); }); },
+    snooze: function (b) { change(b.dataset.id, function (t) { return Pora.snooze(t, b.dataset.v); }, function (t) { return 'Перенесено: ' + Pora.when(t.snooze, Pora.today()); }); },
     pause: function (b) { change(b.dataset.id, function (t) { t = Pora.copy(t); t.paused = !t.paused; if (!t.paused && Pora.diff(t.due, Pora.today()) < 0) t.due = Pora.today(); return t; }, function (t) { return t.paused ? 'На паузе' : 'Снова напоминаю'; }); },
     seen: function (b) { change(b.dataset.id, function (t) { t = Pora.copy(t); t.seen = true; return t; }, function (t) { return 'Напомню ' + Pora.when(Pora.eff(t), Pora.today()); }); },
     del: function (b) { var i = st.tasks.findIndex(function (t) { return t.id === b.dataset.id; }), t = st.tasks[i]; st.tasks.splice(i, 1); save(); close(); render(); say('Удалено', function () { st.tasks.splice(i, 0, t); save(); render(); }); },
